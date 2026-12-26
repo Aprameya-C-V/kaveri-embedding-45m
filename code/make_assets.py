@@ -253,7 +253,7 @@ def main():
     s = slide(7, "Strong for its size", "Belebele search in 13 Indian languages. Up and left is better.",
               f"Scores other models published in MTEB’s results repository, 26 December 2026. We ran Kaveri ourselves. {len(public) - len(known)} models with no known size are left out, {hidden} of them higher. Scores under 30 are not drawn.")
     x0, x1, y0, y1 = 150, W - M, 1065, 345
-    px = lambda v: x0 + (x1 - x0) * (math.log10(v) - math.log10(1.5e7)) / (math.log10(4e10) - math.log10(1.5e7))  # noqa: E731
+    px = lambda v: x0 + (x1 - x0) * (math.log10(v) - math.log10(1.5e7)) / (math.log10(1e11) - math.log10(1.5e7))  # noqa: E731
     py = lambda v: y0 - (y0 - y1) * (v - 30) / 70  # noqa: E731
     s += rect(x0, y1, px(CAP) - x0, y0 - y1, PALE, r=0)
     for v in range(30, 101, 10):

@@ -1,0 +1,1734 @@
+{
+ "source": "embeddings-benchmark/results",
+ "commit": "5df684cba21ab4706f6c06550e536d93c0cbc7ed",
+ "date": "2026-12-26",
+ "note": "model: [total parameters or null, average over Kaveri's languages, 0-100]. Best entry per model, both data versions.",
+ "BelebeleRetrieval": {
+  "Mira190__Euler-Legal-Embedding-V1": [
+   7567295488,
+   96.75
+  ],
+  "Octen__Octen-Embedding-8B": [
+   7567295488,
+   96.69
+  ],
+  "LingoIITGN__qwen-indic-v1": [
+   7567295488,
+   96.65
+  ],
+  "Qwen__Qwen3-Embedding-8B": [
+   7567295488,
+   96.56
+  ],
+  "geevec-ai__geevec-embeddings-1.0": [
+   null,
+   96.45
+  ],
+  "google__gemini-embedding-001": [
+   null,
+   94.55
+  ],
+  "LingoIITGN__FlowVec-v2": [
+   7567295488,
+   93.61
+  ],
+  "LingoIITGN__FlowVec-v1": [
+   7567295488,
+   93.52
+  ],
+  "naiss-se__global-saga": [
+   27008663808,
+   93.07
+  ],
+  "nvidia__llama-embed-nemotron-8b": [
+   7504924672,
+   92.39
+  ],
+  "tencent__KaLM-Embedding-Gemma3-12B-2511": [
+   11766034176,
+   92.33
+  ],
+  "microsoft__harrier-oss-v1-27b": [
+   27008663808,
+   92.2
+  ],
+  "geevec-ai__geevec-embeddings-1.0-lite": [
+   366000000,
+   91.93
+  ],
+  "codefuse-ai__F2LLM-v2-14B": [
+   13990394880,
+   91.78
+  ],
+  "codefuse-ai__F2LLM-v2-8B": [
+   7568405504,
+   91.69
+  ],
+  "bharatgenai__Param2-Embedding-1.4B": [
+   1420918784,
+   90.86
+  ],
+  "Qwen__Qwen3-Embedding-4B": [
+   4021774336,
+   90.75
+  ],
+  "mongodb__voyage-3-large": [
+   null,
+   90.4
+  ],
+  "codefuse-ai__F2LLM-v2-4B": [
+   4022468096,
+   89.75
+  ],
+  "mongodb__voyage-3": [
+   null,
+   89.29
+  ],
+  "intfloat__multilingual-e5-large-instruct": [
+   560000000,
+   89.09
+  ],
+  "Cohere__Cohere-embed-multilingual-v3.0": [
+   null,
+   89.04
+  ],
+  "zeroentropy__zembed-1": [
+   4022468096,
+   88.97
+  ],
+  "ICT-TIME-and-Querit__ICT-TIME-and-Querit-embedding-v1": [
+   4021774336,
+   88.8
+  ],
+  "ICT-TIME-and-Querit__BOOM_4B_v1": [
+   4021774336,
+   88.62
+  ],
+  "BAAI__bge-m3": [
+   568000000,
+   88.54
+  ],
+  "Snowflake__snowflake-arctic-embed-l-v2.0": [
+   567754752,
+   87.61
+  ],
+  "jinaai__jina-embeddings-v5-omni-small": [
+   1626268672,
+   87.31
+  ],
+  "jinaai__jina-embeddings-v5-text-small": [
+   596049920,
+   87.31
+  ],
+  "jinaai__jina-embeddings-v5.1-omni-small": [
+   1626268672,
+   87.3
+  ],
+  "jinaai__jina-embeddings-v3": [
+   572310396,
+   86.96
+  ],
+  "codefuse-ai__F2LLM-v2-1.7B": [
+   1720574976,
+   86.93
+  ],
+  "OrdalieTech__Solon-embeddings-large-0.1": [
+   559890432,
+   86.72
+  ],
+  "mongodb__voyage-3.5": [
+   null,
+   86.68
+  ],
+  "manu__bge-m3-custom-fr": [
+   567754752,
+   86.62
+  ],
+  "intfloat__multilingual-e5-large": [
+   560000000,
+   86.52
+  ],
+  "Lajavaness__bilingual-embedding-large": [
+   559890432,
+   86.33
+  ],
+  "nomic-ai__nomic-embed-text-v2-moe": [
+   475292928,
+   85.97
+  ],
+  "google__text-multilingual-embedding-002": [
+   null,
+   85.48
+  ],
+  "perplexity-ai__pplx-embed-v1-4b": [
+   4000000000,
+   85.28
+  ],
+  "Cohere__Cohere-embed-multilingual-light-v3.0": [
+   null,
+   85.02
+  ],
+  "mongodb__voyage-3-lite": [
+   null,
+   84.8
+  ],
+  "BidirLM__BidirLM-Omni-2.5B-Embedding": [
+   2445009536,
+   84.76
+  ],
+  "Bytedance__Seed1.6-embedding-1215": [
+   null,
+   84.07
+  ],
+  "BidirLM__BidirLM-1.7B-Embedding": [
+   1720574976,
+   83.97
+  ],
+  "jinaai__jina-embeddings-v5.1-omni-nano": [
+   985984512,
+   83.88
+  ],
+  "jinaai__jina-embeddings-v5-text-nano": [
+   211766016,
+   83.83
+  ],
+  "jinaai__jina-embeddings-v5-omni-nano": [
+   985984512,
+   83.83
+  ],
+  "Lajavaness__bilingual-embedding-base": [
+   278043648,
+   83.66
+  ],
+  "infly__inf-retriever-v1": [
+   7069121024,
+   83.14
+  ],
+  "microsoft__harrier-oss-v1-0.6b": [
+   596042752,
+   82.68
+  ],
+  "cidcodes__indic-e5-small": [
+   46805376,
+   82.65
+  ],
+  "google__embeddinggemma-2": [
+   271002624,
+   82.32
+  ],
+  "BidirLM__BidirLM-1B-Embedding": [
+   999885952,
+   82.09
+  ],
+  "lightonai__mSlideOn": [
+   339449472,
+   81.84
+  ],
+  "perplexity-ai__pplx-embed-v1-0.6b": [
+   596049920,
+   81.66
+  ],
+  "google__embeddinggemma-300m": [
+   307581696,
+   81.53
+  ],
+  "Lajavaness__bilingual-embedding-small": [
+   117653760,
+   81.29
+  ],
+  "kazalbrur__bangla-embed-e5-small-banglish": [
+   118048000,
+   81.21
+  ],
+  "Alibaba-NLP__gte-Qwen2-7B-instruct": [
+   7069121024,
+   81.06
+  ],
+  "intfloat__multilingual-e5-base": [
+   278000000,
+   80.98
+  ],
+  "codefuse-ai__F2LLM-v2-0.6B": [
+   596049920,
+   80.25
+  ],
+  "microsoft__harrier-oss-v1-270m": [
+   268065920,
+   79.71
+  ],
+  "intfloat__multilingual-e5-small": [
+   118000000,
+   78.82
+  ],
+  "Qwen__Qwen3-Embedding-0.6B": [
+   595776512,
+   78.15
+  ],
+  "ai-sage__Giga-Embeddings-instruct-10B-A1.8B-0826": [
+   10475534400,
+   78.01
+  ],
+  "codefuse-ai__F2LLM-v2-330M": [
+   334349184,
+   77.32
+  ],
+  "ibm-granite__granite-embedding-311m-multilingual-r2": [
+   311664384,
+   77.19
+  ],
+  "hotchpotch__bekko-embedding-v1-a25m": [
+   123234432,
+   76.73
+  ],
+  "Snowflake__snowflake-arctic-embed-m-v2.0": [
+   305000000,
+   74.01
+  ],
+  "BidirLM__BidirLM-0.6B-Embedding": [
+   596049920,
+   73.55
+  ],
+  "ibm-granite__granite-embedding-278m-multilingual": [
+   278043648,
+   72.45
+  ],
+  "HIT-TMG__KaLM-embedding-multilingual-mini-v1": [
+   494032768,
+   71.31
+  ],
+  "hotchpotch__bekko-embedding-v1-a8m": [
+   105975168,
+   71.2
+  ],
+  "l3cube-pune__indic-sentence-bert-nli": [
+   237556736,
+   71.13
+  ],
+  "Omartificial-Intelligence-Space__Arabic-labse-Matryoshka": [
+   470926848,
+   69.86
+  ],
+  "infly__inf-retriever-v1-1.5b": [
+   1543268864,
+   69.56
+  ],
+  "codefuse-ai__F2LLM-v2-160M": [
+   159185024,
+   67.76
+  ],
+  "GritLM__GritLM-7B": [
+   7240000000,
+   67.33
+  ],
+  "l3cube-pune__indic-sentence-similarity-sbert": [
+   237556736,
+   67.23
+  ],
+  "Linq-AI-Research__Linq-Embed-Mistral": [
+   7110660096,
+   66.91
+  ],
+  "Alibaba-NLP__gte-Qwen2-1.5B-instruct": [
+   1543268864,
+   66.83
+  ],
+  "GritLM__GritLM-8x7B": [
+   57920000000,
+   66.17
+  ],
+  "Salesforce__SFR-Embedding-Mistral": [
+   7110660096,
+   65.63
+  ],
+  "intfloat__e5-mistral-7b-instruct": [
+   7111000000,
+   64.81
+  ],
+  "sentence-transformers__LaBSE": [
+   470926848,
+   64.69
+  ],
+  "Salesforce__SFR-Embedding-2_R": [
+   7110660096,
+   63.63
+  ],
+  "nvidia__NV-Embed-v2": [
+   7850000000,
+   63.08
+  ],
+  "ibm-granite__granite-embedding-107m-multilingual": [
+   106994304,
+   61.27
+  ],
+  "minishlab__blink-multilingual-64M": [
+   64000000,
+   61.19
+  ],
+  "codefuse-ai__F2LLM-v2-80M": [
+   80084288,
+   60.45
+  ],
+  "Omartificial-Intelligence-Space__Arabic-all-nli-triplet-Matryoshka": [
+   278043648,
+   60.1
+  ],
+  "omarelshehy__arabic-english-sts-matryoshka": [
+   559890432,
+   59.84
+  ],
+  "ai-sage__Giga-Embeddings-instruct-3B-0826": [
+   3150605312,
+   59.57
+  ],
+  "BidirLM__BidirLM-270M-Embedding": [
+   268098176,
+   59.18
+  ],
+  "krutrim-ai-labs__Vyakyarth": [
+   278043648,
+   58.84
+  ],
+  "openai__text-embedding-3-large": [
+   null,
+   57.92
+  ],
+  "minishlab__potion-multilingual-128M": [
+   128000000,
+   54.82
+  ],
+  "Alibaba-NLP__gte-Qwen1.5-7B-instruct": [
+   7098994688,
+   50.26
+  ],
+  "mteb__baseline-bm25s": [
+   0,
+   49.73
+  ],
+  "sentence-transformers__paraphrase-multilingual-mpnet-base-v2": [
+   278043648,
+   48.79
+  ],
+  "ibm-granite__granite-embedding-97m-multilingual-r2": [
+   97441152,
+   48.21
+  ],
+  "Haon-Chen__speed-embedding-7b-instruct": [
+   7110660096,
+   47.71
+  ],
+  "nvidia__NV-Embed-v1": [
+   7850000000,
+   47.7
+  ],
+  "cnmoro__static-nomic-384-pten-v2-st": [
+   106066176,
+   46.16
+  ],
+  "Gameselo__STS-multilingual-mpnet-base-v2": [
+   278043648,
+   45.64
+  ],
+  "HIT-TMG__KaLM-embedding-multilingual-mini-instruct-v1": [
+   494032768,
+   40.8
+  ],
+  "NovaSearch__jasper_en_vision_language_v1": [
+   1564914432,
+   40.19
+  ],
+  "openai__text-embedding-3-small": [
+   null,
+   39.8
+  ],
+  "l3cube-pune__hindi-sentence-similarity-sbert": [
+   237556736,
+   36.89
+  ],
+  "NovaSearch__stella_en_1.5B_v5": [
+   1540000000,
+   35.79
+  ],
+  "McGill-NLP__LLM2Vec-Mistral-7B-Instruct-v2-mntp-supervised": [
+   7152603136,
+   34.39
+  ],
+  "hotchpotch__bekko-static-embedding-v1": [
+   204800000,
+   34.38
+  ],
+  "Omartificial-Intelligence-Space__Arabic-MiniLM-L12-v2-all-nli-triplet": [
+   117653760,
+   30.11
+  ],
+  "sentence-transformers__static-similarity-mrl-multilingual-v1": [
+   108420096,
+   29.89
+  ],
+  "McGill-NLP__LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse": [
+   7152603136,
+   29.39
+  ],
+  "bigscience__sgpt-bloom-7b1-msmarco": [
+   7068205056,
+   28.81
+  ],
+  "izhx__udever-bloom-1b1": [
+   1065314304,
+   27.5
+  ],
+  "izhx__udever-bloom-3b": [
+   3002557440,
+   22.71
+  ],
+  "izhx__udever-bloom-7b1": [
+   null,
+   22.23
+  ],
+  "sentence-transformers__paraphrase-multilingual-MiniLM-L12-v2": [
+   117653760,
+   21.92
+  ],
+  "Jaume__gemma-2b-embeddings": [
+   2506172416,
+   19.13
+  ],
+  "Sailesh97__Hinvec": [
+   939591680,
+   15.63
+  ],
+  "shibing624__text2vec-base-multilingual": [
+   117653760,
+   12.59
+  ],
+  "izhx__udever-bloom-560m": [
+   559214592,
+   12.5
+  ],
+  "deepfile__embedder-100p": [
+   278043648,
+   11.56
+  ],
+  "Cohere__Cohere-embed-english-v3.0": [
+   null,
+   11.21
+  ],
+  "NovaSearch__stella_en_400M_v5": [
+   435000000,
+   11.2
+  ],
+  "nomic-ai__nomic-embed-text-v1-ablated": [
+   136731648,
+   9.63
+  ],
+  "ibm-granite__granite-embedding-125m-english": [
+   124645632,
+   9.28
+  ],
+  "intfloat__e5-base-v2": [
+   109000000,
+   9.16
+  ],
+  "nomic-ai__nomic-embed-text-v1-unsupervised": [
+   136731648,
+   8.77
+  ],
+  "intfloat__e5-large-v2": [
+   335000000,
+   8.66
+  ],
+  "avsolatorio__GIST-large-Embedding-v0": [
+   335141888,
+   8.5
+  ],
+  "manu__sentence_croissant_alpha_v0.2": [
+   1279887360,
+   7.43
+  ],
+  "nomic-ai__nomic-embed-text-v1": [
+   136731648,
+   7.23
+  ],
+  "nomic-ai__nomic-embed-text-v1.5": [
+   136731648,
+   7.22
+  ],
+  "manu__sentence_croissant_alpha_v0.4": [
+   1279887360,
+   7.19
+  ],
+  "sdadas__mmlw-e5-large": [
+   559890432,
+   6.97
+  ],
+  "avsolatorio__GIST-Embedding-v0": [
+   109482240,
+   6.91
+  ],
+  "BAAI__bge-base-en-v1.5": [
+   109000000,
+   6.77
+  ],
+  "infgrad__stella-base-en-v2": [
+   109482240,
+   6.69
+  ],
+  "manu__sentence_croissant_alpha_v0.3": [
+   1279887360,
+   6.4
+  ],
+  "minishlab__M2V_base_glove_subword": [
+   103000000,
+   6.33
+  ],
+  "minishlab__potion-base-8M": [
+   7560000,
+   6.26
+  ],
+  "minishlab__M2V_base_output": [
+   7560000,
+   6.24
+  ],
+  "minishlab__potion-base-4M": [
+   3780000,
+   6.07
+  ],
+  "sdadas__mmlw-e5-small": [
+   117653760,
+   6.06
+  ],
+  "Cohere__Cohere-embed-english-light-v3.0": [
+   null,
+   6.01
+  ],
+  "Snowflake__snowflake-arctic-embed-m-v1.5": [
+   109482240,
+   5.85
+  ],
+  "intfloat__e5-small-v2": [
+   33000000,
+   5.83
+  ],
+  "BAAI__bge-large-en-v1.5": [
+   335000000,
+   5.83
+  ],
+  "intfloat__e5-large": [
+   335000000,
+   5.74
+  ],
+  "Mihaiii__Ivysaur": [
+   22713216,
+   5.71
+  ],
+  "minishlab__potion-base-2M": [
+   2000000,
+   5.67
+  ],
+  "dwzhu__e5-base-4k": [
+   112234752,
+   5.65
+  ],
+  "WhereIsAI__UAE-Large-V1": [
+   335141888,
+   5.63
+  ],
+  "Omartificial-Intelligence-Space__Arabic-mpnet-base-all-nli-triplet": [
+   109486464,
+   5.48
+  ],
+  "thenlper__gte-base": [
+   109482752,
+   5.39
+  ],
+  "mixedbread-ai__mxbai-embed-large-v1": [
+   335141888,
+   5.37
+  ],
+  "sentence-transformers__all-MiniLM-L12-v2": [
+   33360000,
+   5.36
+  ],
+  "abhinand__MedEmbed-small-v0.1": [
+   33360000,
+   5.36
+  ],
+  "Snowflake__snowflake-arctic-embed-m-long": [
+   137000000,
+   5.29
+  ],
+  "intfloat__e5-base": [
+   109000000,
+   5.23
+  ],
+  "thenlper__gte-large": [
+   335142400,
+   5.19
+  ],
+  "Mihaiii__Squirtle": [
+   15615360,
+   5.16
+  ],
+  "BAAI__bge-small-en-v1.5": [
+   33400000,
+   5.15
+  ],
+  "thenlper__gte-small": [
+   33360512,
+   5.05
+  ],
+  "Mihaiii__Wartortle": [
+   17389824,
+   5.04
+  ],
+  "avsolatorio__NoInstruct-small-Embedding-v0": [
+   33360000,
+   4.93
+  ],
+  "sdadas__mmlw-e5-base": [
+   278043648,
+   4.84
+  ],
+  "Snowflake__snowflake-arctic-embed-s": [
+   33360000,
+   4.75
+  ],
+  "avsolatorio__GIST-small-Embedding-v0": [
+   33360000,
+   4.73
+  ],
+  "sentence-transformers__all-mpnet-base-v2": [
+   109486464,
+   4.68
+  ],
+  "Snowflake__snowflake-arctic-embed-m": [
+   109482240,
+   4.62
+  ],
+  "silma-ai__silma-embeddding-matryoshka-v0.1": [
+   135193344,
+   4.62
+  ],
+  "Omartificial-Intelligence-Space__Arabert-all-nli-triplet-Matryoshka": [
+   135193344,
+   4.6
+  ],
+  "ibm-granite__granite-embedding-30m-english": [
+   30295296,
+   4.57
+  ],
+  "intfloat__e5-small": [
+   33000000,
+   4.55
+  ],
+  "cointegrated__LaBSE-en-ru": [
+   129000000,
+   4.45
+  ],
+  "Omartificial-Intelligence-Space__Marbert-all-nli-triplet-Matryoshka": [
+   162841344,
+   4.45
+  ],
+  "Mihaiii__Venusaur": [
+   15615360,
+   4.3
+  ],
+  "Snowflake__snowflake-arctic-embed-l": [
+   335141888,
+   4.22
+  ],
+  "minishlab__M2V_base_glove": [
+   102000000,
+   4.22
+  ],
+  "avsolatorio__GIST-all-MiniLM-L6-v2": [
+   22713216,
+   4.16
+  ],
+  "Mihaiii__Bulbasaur": [
+   17389824,
+   4.14
+  ],
+  "Snowflake__snowflake-arctic-embed-xs": [
+   22713216,
+   4.08
+  ],
+  "sdadas__mmlw-roberta-large": [
+   434961408,
+   4.08
+  ],
+  "sergeyzh__LaBSE-ru-turbo": [
+   129000000,
+   4.05
+  ],
+  "sdadas__mmlw-roberta-base": [
+   124442880,
+   4.04
+  ],
+  "sergeyzh__rubert-tiny-turbo": [
+   29200000,
+   3.97
+  ],
+  "aari1995__German_Semantic_STS_V2": [
+   335736320,
+   3.82
+  ],
+  "Mihaiii__gte-micro": [
+   17389824,
+   3.58
+  ],
+  "brahmairesearch__slx-v0.1": [
+   22713216,
+   3.45
+  ],
+  "sentence-transformers__all-MiniLM-L6-v2": [
+   22713216,
+   3.45
+  ],
+  "consciousAI__cai-lunaris-text-embeddings": [
+   335141888,
+   3.31
+  ],
+  "DeepPavlov__rubert-base-cased-sentence": [
+   177853440,
+   3.24
+  ],
+  "Mihaiii__gte-micro-v4": [
+   19164288,
+   3.17
+  ],
+  "cointegrated__rubert-tiny2": [
+   29400000,
+   2.97
+  ],
+  "ai-forever__ru-en-RoSBERTa": [
+   404000000,
+   2.6
+  ],
+  "ai-forever__sbert_large_mt_nlu_ru": [
+   427000000,
+   2.36
+  ],
+  "ai-forever__sbert_large_nlu_ru": [
+   427000000,
+   1.84
+  ],
+  "DeepPavlov__distilrubert-small-cased-conversational": [
+   107000000,
+   1.78
+  ],
+  "cointegrated__rubert-tiny": [
+   11900000,
+   1.67
+  ],
+  "jinaai__jina-embeddings-v2-small-en": [
+   32690688,
+   1.6
+  ],
+  "malenia1__ternary-weight-embedding": [
+   98688000,
+   1.41
+  ],
+  "deepvk__deberta-v1-base": [
+   124000000,
+   1.3
+  ],
+  "jinaai__jina-embeddings-v2-base-en": [
+   137368320,
+   0.99
+  ],
+  "mteb__baseline-random-encoder": [
+   0,
+   0.93
+  ]
+ },
+ "MassiveIntentClassification": {
+  "jinaai__jina-embeddings-v5-omni-small": [
+   1626268672,
+   85.79
+  ],
+  "jinaai__jina-embeddings-v5.1-omni-small": [
+   1626268672,
+   85.77
+  ],
+  "codefuse-ai__F2LLM-v2-14B": [
+   13990394880,
+   85.43
+  ],
+  "codefuse-ai__F2LLM-v2-8B": [
+   7568405504,
+   84.63
+  ],
+  "codefuse-ai__F2LLM-v2-4B": [
+   4022468096,
+   84.33
+  ],
+  "jinaai__jina-embeddings-v5-text-nano": [
+   211766016,
+   83.94
+  ],
+  "jinaai__jina-embeddings-v5-omni-nano": [
+   985984512,
+   83.94
+  ],
+  "codefuse-ai__F2LLM-v2-1.7B": [
+   1720574976,
+   83.86
+  ],
+  "jinaai__jina-embeddings-v5.1-omni-nano": [
+   985984512,
+   83.48
+  ],
+  "google__gemini-embedding-001": [
+   null,
+   81.75
+  ],
+  "naiss-se__global-saga": [
+   27008663808,
+   81.6
+  ],
+  "microsoft__harrier-oss-v1-27b": [
+   27008663808,
+   81.11
+  ],
+  "tencent__KaLM-Embedding-Gemma3-12B-2511": [
+   11766034176,
+   80.02
+  ],
+  "codefuse-ai__F2LLM-v2-0.6B": [
+   596049920,
+   79.86
+  ],
+  "Qwen__Qwen3-Embedding-8B": [
+   7567295488,
+   79.71
+  ],
+  "Octen__Octen-Embedding-8B": [
+   7567295488,
+   79.54
+  ],
+  "Qwen__Qwen3-Embedding-4B": [
+   4021774336,
+   77.68
+  ],
+  "codefuse-ai__F2LLM-v2-330M": [
+   334349184,
+   75.32
+  ],
+  "nvidia__llama-embed-nemotron-8b": [
+   7504924672,
+   75.3
+  ],
+  "Bytedance__Seed1.6-embedding-1215": [
+   null,
+   70.48
+  ],
+  "jinaai__jina-embeddings-v3": [
+   572310396,
+   68.82
+  ],
+  "ICT-TIME-and-Querit__BOOM_4B_v1": [
+   4021774336,
+   68.32
+  ],
+  "ICT-TIME-and-Querit__ICT-TIME-and-Querit-embedding-v1": [
+   4021774336,
+   68.01
+  ],
+  "BidirLM__BidirLM-1B-Embedding": [
+   999885952,
+   67.84
+  ],
+  "google__embeddinggemma-300m": [
+   307581696,
+   67.47
+  ],
+  "BidirLM__BidirLM-Omni-2.5B-Embedding": [
+   2445009536,
+   67.42
+  ],
+  "Mira190__Euler-Legal-Embedding-V1": [
+   7567295488,
+   67.41
+  ],
+  "microsoft__harrier-oss-v1-0.6b": [
+   596042752,
+   67.29
+  ],
+  "codefuse-ai__F2LLM-v2-160M": [
+   159185024,
+   67.26
+  ],
+  "google__text-multilingual-embedding-002": [
+   null,
+   65.29
+  ],
+  "BidirLM__BidirLM-1.7B-Embedding": [
+   1720574976,
+   64.93
+  ],
+  "Alibaba-NLP__gte-Qwen2-7B-instruct": [
+   7069121024,
+   64.81
+  ],
+  "codefuse-ai__F2LLM-v2-80M": [
+   80084288,
+   63.68
+  ],
+  "google__embeddinggemma-2": [
+   271002624,
+   63.3
+  ],
+  "microsoft__harrier-oss-v1-270m": [
+   268065920,
+   63.16
+  ],
+  "manu__bge-m3-custom-fr": [
+   567754752,
+   63.04
+  ],
+  "BAAI__bge-m3": [
+   568000000,
+   62.97
+  ],
+  "Snowflake__snowflake-arctic-embed-l-v2.0": [
+   567754752,
+   62.37
+  ],
+  "Cohere__Cohere-embed-multilingual-v3.0": [
+   null,
+   62.33
+  ],
+  "OrdalieTech__Solon-embeddings-large-0.1": [
+   559890432,
+   61.7
+  ],
+  "intfloat__multilingual-e5-large-instruct": [
+   560000000,
+   61.67
+  ],
+  "facebook__SONAR": [
+   null,
+   60.44
+  ],
+  "ai-sage__Giga-Embeddings-instruct-10B-A1.8B-0826": [
+   10475534400,
+   60.23
+  ],
+  "Lajavaness__bilingual-embedding-small": [
+   117653760,
+   60.23
+  ],
+  "Lajavaness__bilingual-embedding-large": [
+   559890432,
+   59.74
+  ],
+  "Qwen__Qwen3-Embedding-0.6B": [
+   595776512,
+   59.37
+  ],
+  "intfloat__multilingual-e5-large": [
+   560000000,
+   59.1
+  ],
+  "Omartificial-Intelligence-Space__Arabic-labse-Matryoshka": [
+   470926848,
+   59.06
+  ],
+  "omarelshehy__arabic-english-sts-matryoshka": [
+   559890432,
+   59.01
+  ],
+  "ai-sage__Giga-Embeddings-instruct-3B-0826": [
+   3150605312,
+   58.38
+  ],
+  "Lajavaness__bilingual-embedding-base": [
+   278043648,
+   58.32
+  ],
+  "LCO-Embedding__LCO-Embedding-Omni-7B": [
+   8931813888,
+   58.15
+  ],
+  "bigscience__sgpt-bloom-7b1-msmarco": [
+   7068205056,
+   57.83
+  ],
+  "sentence-transformers__LaBSE": [
+   470926848,
+   57.35
+  ],
+  "Cohere__Cohere-embed-multilingual-light-v3.0": [
+   null,
+   57.2
+  ],
+  "Omartificial-Intelligence-Space__Arabic-all-nli-triplet-Matryoshka": [
+   278043648,
+   57.08
+  ],
+  "mongodb__voyage-3.5_(output_dtype=int8)": [
+   null,
+   56.86
+  ],
+  "nomic-ai__nomic-embed-text-v2-moe": [
+   475292928,
+   56.78
+  ],
+  "GritLM__GritLM-8x7B": [
+   57920000000,
+   56.58
+  ],
+  "hotchpotch__bekko-embedding-v1-a25m": [
+   123234432,
+   56.05
+  ],
+  "Linq-AI-Research__Linq-Embed-Mistral": [
+   7110660096,
+   55.66
+  ],
+  "mongodb__voyage-3-lite": [
+   null,
+   54.07
+  ],
+  "mongodb__voyage-multilingual-2": [
+   null,
+   53.9
+  ],
+  "mongodb__voyage-3.5_(output_dtype=binary)": [
+   null,
+   53.9
+  ],
+  "Snowflake__snowflake-arctic-embed-m-v2.0": [
+   305000000,
+   53.72
+  ],
+  "sentence-transformers__paraphrase-multilingual-mpnet-base-v2": [
+   278043648,
+   53.7
+  ],
+  "mongodb__voyage-finance-2": [
+   null,
+   53.59
+  ],
+  "hotchpotch__bekko-embedding-v1-a8m": [
+   105975168,
+   53.57
+  ],
+  "GritLM__GritLM-7B": [
+   7240000000,
+   53.4
+  ],
+  "Haon-Chen__e5-omni-7B": [
+   8931813888,
+   53.34
+  ],
+  "Gameselo__STS-multilingual-mpnet-base-v2": [
+   278043648,
+   53.08
+  ],
+  "Tevatron__OmniEmbed-v0.1": [
+   8931813888,
+   52.93
+  ],
+  "mongodb__voyage-3": [
+   null,
+   52.74
+  ],
+  "mongodb__voyage-code-3": [
+   null,
+   52.34
+  ],
+  "Omartificial-Intelligence-Space__Arabic-MiniLM-L12-v2-all-nli-triplet": [
+   117653760,
+   51.91
+  ],
+  "zeroentropy__zembed-1": [
+   4022468096,
+   51.69
+  ],
+  "Salesforce__SFR-Embedding-Mistral": [
+   7110660096,
+   51.62
+  ],
+  "intfloat__multilingual-e5-base": [
+   278000000,
+   51.59
+  ],
+  "amazon__Titan-text-embeddings-v2": [
+   null,
+   50.95
+  ],
+  "intfloat__multilingual-e5-small": [
+   118000000,
+   50.88
+  ],
+  "intfloat__e5-mistral-7b-instruct": [
+   7111000000,
+   50.81
+  ],
+  "minishlab__blink-multilingual-64M": [
+   64000000,
+   50.45
+  ],
+  "ibm-granite__granite-embedding-311m-multilingual-r2": [
+   311664384,
+   50.31
+  ],
+  "BidirLM__BidirLM-270M-Embedding": [
+   268098176,
+   50.06
+  ],
+  "mongodb__voyage-3.5": [
+   null,
+   49.91
+  ],
+  "BidirLM__BidirLM-0.6B-Embedding": [
+   596049920,
+   49.76
+  ],
+  "Salesforce__SFR-Embedding-2_R": [
+   7110660096,
+   49.59
+  ],
+  "ibm-granite__granite-embedding-278m-multilingual": [
+   278043648,
+   49.52
+  ],
+  "KFST__XLMRoberta-en-da-sv-nb": [
+   278043648,
+   48.66
+  ],
+  "shibing624__text2vec-base-multilingual": [
+   117653760,
+   48.55
+  ],
+  "Haon-Chen__e5-omni-3B": [
+   4703464448,
+   48.35
+  ],
+  "LCO-Embedding__LCO-Embedding-Omni-3B": [
+   4703464448,
+   48.11
+  ],
+  "izhx__udever-bloom-7b1": [
+   null,
+   47.46
+  ],
+  "izhx__udever-bloom-3b": [
+   3002557440,
+   47.46
+  ],
+  "nvidia__NV-Embed-v2": [
+   7850000000,
+   47.42
+  ],
+  "mongodb__voyage-multimodal-3": [
+   null,
+   47.02
+  ],
+  "openai__text-embedding-3-large": [
+   null,
+   46.92
+  ],
+  "minishlab__potion-multilingual-128M": [
+   128000000,
+   46.64
+  ],
+  "Alibaba-NLP__gte-Qwen1.5-7B-instruct": [
+   7098994688,
+   46.12
+  ],
+  "Alibaba-NLP__gte-Qwen2-1.5B-instruct": [
+   1543268864,
+   45.71
+  ],
+  "cnmoro__static-nomic-384-pten-v2-st": [
+   106066176,
+   45.3
+  ],
+  "HIT-TMG__KaLM-embedding-multilingual-mini-v1": [
+   494032768,
+   44.84
+  ],
+  "openai__text-embedding-3-large_(embed_dim=512)": [
+   null,
+   44.41
+  ],
+  "sentence-transformers__paraphrase-multilingual-MiniLM-L12-v2": [
+   117653760,
+   43.94
+  ],
+  "nvidia__NV-Embed-v1": [
+   7850000000,
+   43.73
+  ],
+  "ibm-granite__granite-embedding-107m-multilingual": [
+   106994304,
+   43.68
+  ],
+  "HIT-TMG__KaLM-embedding-multilingual-mini-instruct-v1": [
+   494032768,
+   43.44
+  ],
+  "Jaume__gemma-2b-embeddings": [
+   2506172416,
+   43.14
+  ],
+  "Kingsoft-LLM__QZhou-Embedding": [
+   7070619136,
+   42.32
+  ],
+  "Haon-Chen__speed-embedding-7b-instruct": [
+   7110660096,
+   41.27
+  ],
+  "McGill-NLP__LLM2Vec-Mistral-7B-Instruct-v2-mntp-supervised": [
+   7152603136,
+   40.27
+  ],
+  "sentence-transformers__static-similarity-mrl-multilingual-v1": [
+   108420096,
+   39.98
+  ],
+  "openai__text-embedding-3-small": [
+   null,
+   39.88
+  ],
+  "FacebookAI__xlm-roberta-large": [
+   559890432,
+   38.85
+  ],
+  "openai__text-embedding-3-small_(embed_dim=512)": [
+   null,
+   38.12
+  ],
+  "McGill-NLP__LLM2Vec-Mistral-7B-Instruct-v2-mntp-unsup-simcse": [
+   7152603136,
+   36.25
+  ],
+  "NovaSearch__stella_en_1.5B_v5": [
+   1540000000,
+   36.1
+  ],
+  "FacebookAI__xlm-roberta-base": [
+   278043648,
+   36.02
+  ],
+  "hotchpotch__bekko-static-embedding-v1": [
+   204800000,
+   35.12
+  ],
+  "ibm-granite__granite-embedding-97m-multilingual-r2": [
+   97441152,
+   34.22
+  ],
+  "openai__text-embedding-ada-002": [
+   null,
+   33.31
+  ],
+  "mongodb__voyage-large-2-instruct": [
+   null,
+   32.29
+  ],
+  "mongodb__voyage-law-2": [
+   null,
+   32.09
+  ],
+  "deepfile__embedder-100p": [
+   278043648,
+   28.53
+  ],
+  "sdadas__mmlw-e5-base": [
+   278043648,
+   27.27
+  ],
+  "mongodb__voyage-code-2": [
+   null,
+   26.28
+  ],
+  "sdadas__mmlw-e5-large": [
+   559890432,
+   24.27
+  ],
+  "sdadas__mmlw-e5-small": [
+   117653760,
+   21.73
+  ],
+  "mongodb__voyage-large-2": [
+   null,
+   17.74
+  ],
+  "mongodb__voyage-2": [
+   null,
+   17.74
+  ],
+  "Omartificial-Intelligence-Space__Arabic-mpnet-base-all-nli-triplet": [
+   109486464,
+   15.06
+  ],
+  "WhereIsAI__UAE-Large-V1": [
+   335141888,
+   14.15
+  ],
+  "manu__sentence_croissant_alpha_v0.3": [
+   1279887360,
+   13.98
+  ],
+  "deepvk__deberta-v1-base": [
+   124000000,
+   13.97
+  ],
+  "mixedbread-ai__mxbai-embed-large-v1": [
+   335141888,
+   13.89
+  ],
+  "manu__sentence_croissant_alpha_v0.2": [
+   1279887360,
+   13.48
+  ],
+  "intfloat__e5-large-v2": [
+   335000000,
+   13.4
+  ],
+  "manu__sentence_croissant_alpha_v0.4": [
+   1279887360,
+   13.24
+  ],
+  "dwzhu__e5-base-4k": [
+   112234752,
+   12.98
+  ],
+  "ibm-granite__granite-embedding-125m-english": [
+   124645632,
+   12.97
+  ],
+  "minishlab__M2V_base_output": [
+   7560000,
+   12.78
+  ],
+  "minishlab__M2V_base_glove_subword": [
+   103000000,
+   12.76
+  ],
+  "Mihaiii__Venusaur": [
+   15615360,
+   12.64
+  ],
+  "nomic-ai__nomic-embed-text-v1-unsupervised": [
+   136731648,
+   12.5
+  ],
+  "jinaai__jina-embeddings-v2-small-en": [
+   32690688,
+   12.33
+  ],
+  "Cohere__Cohere-embed-english-v3.0": [
+   null,
+   12.24
+  ],
+  "Mihaiii__Bulbasaur": [
+   17389824,
+   11.93
+  ],
+  "avsolatorio__GIST-large-Embedding-v0": [
+   335141888,
+   11.57
+  ],
+  "Mihaiii__gte-micro-v4": [
+   19164288,
+   11.5
+  ],
+  "nomic-ai__nomic-embed-text-v1-ablated": [
+   136731648,
+   11.42
+  ],
+  "nomic-ai__nomic-embed-text-v1": [
+   136731648,
+   11.41
+  ],
+  "intfloat__e5-base-v2": [
+   109000000,
+   11.39
+  ],
+  "Mihaiii__Ivysaur": [
+   22713216,
+   11.37
+  ],
+  "avsolatorio__NoInstruct-small-Embedding-v0": [
+   33360000,
+   10.98
+  ],
+  "consciousAI__cai-lunaris-text-embeddings": [
+   335141888,
+   10.97
+  ],
+  "nomic-ai__nomic-embed-text-v1.5": [
+   136731648,
+   10.73
+  ],
+  "sentence-transformers__all-MiniLM-L12-v2": [
+   33360000,
+   9.93
+  ],
+  "ai-forever__ru-en-RoSBERTa": [
+   404000000,
+   9.9
+  ],
+  "intfloat__e5-large": [
+   335000000,
+   9.86
+  ],
+  "sentence-transformers__multi-qa-MiniLM-L6-cos-v1": [
+   22713216,
+   9.81
+  ],
+  "Snowflake__snowflake-arctic-embed-m-long": [
+   137000000,
+   9.68
+  ],
+  "BAAI__bge-base-en-v1.5": [
+   109000000,
+   9.55
+  ],
+  "infgrad__stella-base-en-v2": [
+   109482240,
+   9.33
+  ],
+  "sentence-transformers__all-MiniLM-L6-v2": [
+   22713216,
+   9.29
+  ],
+  "brahmairesearch__slx-v0.1": [
+   22713216,
+   9.29
+  ],
+  "intfloat__e5-small-v2": [
+   33000000,
+   8.96
+  ],
+  "avsolatorio__GIST-all-MiniLM-L6-v2": [
+   22713216,
+   8.95
+  ],
+  "avsolatorio__GIST-Embedding-v0": [
+   109482240,
+   8.83
+  ],
+  "sentence-transformers__all-mpnet-base-v2": [
+   109486464,
+   8.68
+  ],
+  "Cohere__Cohere-embed-english-light-v3.0": [
+   null,
+   8.64
+  ],
+  "Omartificial-Intelligence-Space__Marbert-all-nli-triplet-Matryoshka": [
+   162841344,
+   8.63
+  ],
+  "minishlab__potion-base-8M": [
+   7560000,
+   8.48
+  ],
+  "NovaSearch__stella_en_400M_v5": [
+   435000000,
+   8.41
+  ],
+  "Snowflake__snowflake-arctic-embed-m-v1.5": [
+   109482240,
+   8.39
+  ],
+  "intfloat__e5-base": [
+   109000000,
+   8.3
+  ],
+  "Snowflake__snowflake-arctic-embed-m": [
+   109482240,
+   8.22
+  ],
+  "minishlab__potion-base-4M": [
+   3780000,
+   8.16
+  ],
+  "Snowflake__snowflake-arctic-embed-l": [
+   335141888,
+   8.15
+  ],
+  "BAAI__bge-large-en-v1.5": [
+   335000000,
+   8.14
+  ],
+  "lakinekaki__all-MiniLM-L6-v2-genbais": [
+   22713216,
+   7.78
+  ],
+  "minishlab__potion-base-2M": [
+   2000000,
+   7.71
+  ],
+  "RiverRider__motherlode-code-small-en-v0.1": [
+   33360000,
+   7.52
+  ],
+  "thenlper__gte-large": [
+   335142400,
+   7.5
+  ],
+  "Mihaiii__Wartortle": [
+   17389824,
+   7.3
+  ],
+  "thenlper__gte-base": [
+   109482752,
+   7.3
+  ],
+  "Mihaiii__Squirtle": [
+   15615360,
+   7.21
+  ],
+  "BAAI__bge-small-en-v1.5": [
+   33400000,
+   6.73
+  ],
+  "abhinand__MedEmbed-small-v0.1": [
+   33360000,
+   6.62
+  ],
+  "Snowflake__snowflake-arctic-embed-xs": [
+   22713216,
+   6.59
+  ],
+  "Mihaiii__gte-micro": [
+   17389824,
+   6.55
+  ],
+  "Snowflake__snowflake-arctic-embed-s": [
+   33360000,
+   6.54
+  ],
+  "avsolatorio__GIST-small-Embedding-v0": [
+   33360000,
+   6.44
+  ],
+  "ibm-granite__granite-embedding-30m-english": [
+   30295296,
+   6.37
+  ],
+  "DeepPavlov__rubert-base-cased-sentence": [
+   177853440,
+   6.24
+  ],
+  "intfloat__e5-small": [
+   33000000,
+   6.24
+  ],
+  "DeepPavlov__rubert-base-cased": [
+   177853440,
+   6.16
+  ],
+  "thenlper__gte-small": [
+   33360512,
+   6.0
+  ],
+  "deepvk__USER-base": [
+   124043520,
+   5.94
+  ],
+  "encord-team__ebind-full": [
+   1790000000,
+   5.59
+  ],
+  "jinaai__jina-embeddings-v2-base-en": [
+   137368320,
+   5.3
+  ],
+  "Omartificial-Intelligence-Space__Arabert-all-nli-triplet-Matryoshka": [
+   135193344,
+   5.29
+  ],
+  "silma-ai__silma-embeddding-matryoshka-v0.1": [
+   135193344,
+   5.13
+  ],
+  "andersborges__model2vecdk-stem": [
+   48578560,
+   4.96
+  ],
+  "KennethEnevoldsen__dfm-sentence-encoder-medium": [
+   124445952,
+   4.85
+  ],
+  "DeepPavlov__distilrubert-small-cased-conversational": [
+   107000000,
+   4.17
+  ],
+  "malenia1__ternary-weight-embedding": [
+   98688000,
+   4.02
+  ],
+  "andersborges__model2vecdk": [
+   48042496,
+   3.91
+  ],
+  "Hum-Works__lodestone-base-4096-v1": [
+   137368320,
+   3.67
+  ],
+  "KennethEnevoldsen__dfm-sentence-encoder-large": [
+   355087360,
+   3.52
+  ],
+  "aari1995__German_Semantic_STS_V2": [
+   335736320,
+   3.39
+  ],
+  "sdadas__mmlw-roberta-large": [
+   434961408,
+   3.31
+  ],
+  "sdadas__mmlw-roberta-base": [
+   124442880,
+   3.28
+  ],
+  "cointegrated__rubert-tiny": [
+   11900000,
+   3.27
+  ],
+  "deepvk__USER-bge-m3": [
+   359026688,
+   3.11
+  ],
+  "cointegrated__LaBSE-en-ru": [
+   129000000,
+   2.92
+  ],
+  "ai-forever__sbert_large_mt_nlu_ru": [
+   427000000,
+   2.8
+  ],
+  "ai-forever__sbert_large_nlu_ru": [
+   427000000,
+   2.73
+  ],
+  "minishlab__M2V_base_glove": [
+   102000000,
+   2.69
+  ],
+  "sergeyzh__LaBSE-ru-turbo": [
+   129000000,
+   2.65
+  ],
+  "cointegrated__rubert-tiny2": [
+   29400000,
+   2.38
+  ],
+  "sergeyzh__rubert-tiny-turbo": [
+   29200000,
+   2.32
+  ],
+  "mteb__baseline-random-encoder": [
+   0,
+   1.87
+  ]
+ }
+}
