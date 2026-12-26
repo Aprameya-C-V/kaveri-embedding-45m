@@ -15,9 +15,9 @@ OUT, POST = Path("release/Kaveri/assets"), Path("release/linkedin")
 INK, GREY, LINE, PALE, TEAL, GOLD, DOT = "#12262C", "#56676C", "#D5DEDF", "#F3F7F7", "#00857B", "#C97400", "#B4C1C4"
 SANS = "Helvetica Neue"
 W, H, M = 1080, 1350, 80
-WORDS = [("नदी", "Kohinoor Devanagari"), ("নদী", "Kohinoor Bangla"), ("ਨਦੀ", "Mukta Mahee"), ("નદી", "Kohinoor Gujarati"), ("ନଦୀ", "Oriya Sangam MN"),
-         ("நதி", "Mukta Malar"), ("నది", "Kohinoor Telugu"), ("ನದಿ", "Noto Sans Kannada"), ("നദി", "Malayalam Sangam MN"), ("ندی", "Noto Nastaliq Urdu"),
-         ("nadi", SANS), ("river", SANS)]
+WORDS = [("कावेरी", "Kohinoor Devanagari"), ("কাবেরী", "Kohinoor Bangla"), ("ਕਾਵੇਰੀ", "Mukta Mahee"), ("કાવેરી", "Kohinoor Gujarati"), ("କାବେରୀ", "Oriya Sangam MN"),
+         ("காவிரி", "Mukta Malar"), ("కావేరి", "Kohinoor Telugu"), ("ಕಾವೇರಿ", "Noto Sans Kannada"), ("കാവേരി", "Malayalam Sangam MN"), ("کاویری", "Noto Nastaliq Urdu"),
+         ("Kaveri", SANS), ("Cauvery", SANS)]
 ORDER = {"BitextMining": "Matching translations", "Classification": "Classification", "Clustering": "Clustering",
          "PairClassification": "Sentence-pair meaning", "Reranking": "Reranking", "Retrieval": "Retrieval", "STS": "Meaning match"}
 A = "M160 60 V196 C160 292 366 256 366 452"
@@ -91,10 +91,10 @@ def save(path, w, h, body, bg="#ffffff", scale=2):
 def switch_panel(x, y, w=440):
     s = rect(x, y, w, 380, PALE, LINE) + head(x + 28, y + 50, "Script switch", 30)
     s += rows_of(x + 28, y + 92, ["Does the text contain any", "Indic-script token?"], 25, 33)
-    for i, (label, which, g, c) in enumerate((("Yes", (0, 5, 7), "g = 0", TEAL), ("No", (10, 11, 9), "g = 1", GOLD))):
+    for i, (label, which, g, c) in enumerate((("Yes", (0, 5), "g = 0", TEAL), ("No", (10, 9), "g = 1", GOLD))):
         t = y + 152 + i * 106
         s += rect(x + 28, t, w - 56, 88, "#fff", c, thick=3) + text(x + 48, t + 54, label, 26, INK, 700)
-        s += trio(x + 136, t + 54, which, 28, 68) + head(x + w - 48, t + 54, g, 28, anchor="end")
+        s += trio(x + 152, t + 53, which, 25, 100) + head(x + w - 48, t + 54, g, 28, anchor="end")
     return s
 
 
@@ -173,9 +173,9 @@ def main():
     for name, ink in (("wordmark-dark", "#ffffff"), ("wordmark-light", INK)):
         save(OUT / f"{name}.png", 1130, 400, mark(-20, 0, 400, name="w") + head(350, 285, "Kaveri", 240, ink), None)
     save(OUT / "banner.png", 1600, 440, mark(40, 70, 210) + head(240, 222, "Kaveri", 136) + rows_of(84, 326, ["A small embedding model for Indic search"], 36, 46, INK)
-         + text(84, 374, "13 Indian languages and English", 30, GREY) + line(880, 80, 880, 360) + words(990, 146, 168, 108, 4, 54))
+         + text(84, 374, "13 Indian languages and English", 30, GREY) + line(850, 80, 850, 360) + words(950, 140, 176, 106, 4, 39))
     save(OUT / "social.png", 1200, 630, mark(44, 56, 170) + head(206, 180, "Kaveri", 112) + rows_of(80, 312, ["A small embedding model", "for Indic search"], 42, 54, INK, weight=500)
-         + rows_of(80, 440, ["13 Indian languages and English", "45.3M parameters, MIT licence"], 29, 42) + line(670, 90, 670, 540) + words(775, 160, 162, 120, 3, 54))
+         + rows_of(80, 440, ["13 Indian languages and English", "45.3M parameters, MIT licence"], 29, 42) + line(650, 90, 650, 540) + words(745, 160, 176, 120, 3, 39))
     save(OUT / "architecture.png", 1200, 1000, switch_panel(70, 58) + arrow([(290, 438), (290, 490)]) + weight_panel(70, 490)
          + arrow([(510, 610), (570, 610), (570, 461), (638, 461)]) + encoder_panel(640, 58, 490))
     ranked = sorted(((NAMES[k], v) for k, v in ind["BelebeleRetrieval"].items()), key=lambda r: -r[1])
@@ -185,8 +185,8 @@ def main():
     pages = []
     # 1. cover
     s = mark(M - 44, 100, 230, name="c") + head(M - 6, 470, "Kaveri", 176) + rows_of(M, 550, ["A small embedding model for Indic search"], 42, 50, INK, weight=500)
-    s += text(M, 604, "13 Indian languages and English, including English-letter typing", 30, GREY) + line(M, 670, W - M, 670)
-    s += words(M + 66, 768, 157.6, 110, 6, 52) + text(M, 944, "The word “river” in ten scripts, in English letters and in English", 26, GREY) + line(M, 992, W - M, 992)
+    s += text(M, 604, "13 Indian languages and English, including English-letter typing", 30, GREY) + line(M, 650, W - M, 650)
+    s += words(M + 105, 726, 237, 86, 4, 45) + text(M, 960, "“Kaveri” in ten scripts, and its two English spellings", 25, GREY) + line(M, 992, W - M, 992)
     for i, (a, b) in enumerate(((f"~{place} of {len(board) + 1}", ["MTEB Indic,", "our estimate"]), ("45.3M", ["parameters", "in total"]), ("47 MB", ["8-bit", "download"]))):
         s += head(M + i * 330, 1078, a, 56) + rows_of(M + i * 330, 1124, b, 28, 36)
     pages.append(("cover", s + line(M, 1204, W - M, 1204) + text(M, 1262, "huggingface.co/apracv/kaveri-embedding-45m", 28, INK, 500)))
@@ -195,14 +195,14 @@ def main():
     s = slide(2, "What is different", "Four design choices", "Fine-tuned from Indic E5 Small. Training data, credits and limits are on the model page.")
     items = (("It switches by script", ["The model checks the characters in each text and picks a path", "by itself. You never have to tell it the language."]),
              ("Native scripts stay untouched", ["The add-on is off whenever a text has Indic-script letters, so", "improving English-letter typing cannot change those results."]),
-             ("Trained on casual spelling", ["English-letter spellings are pulled towards the same sentence", "in its own script, so “nadi” lands near “नदी”."]),
+             ("Trained on casual spelling", ["English-letter spellings are pulled towards the same sentence", "in its own script, so “kaveri” lands near “कावेरी”."]),
              ("Small by copying a larger model", ["Cut from 12 layers to 10, then trained to copy the original.", f"Average match on unseen text in 13 languages: {match:.2f} out of 1."]))
     for i, (a, b) in enumerate(items):
         y = 330 + i * 226
         s += (line(M, y, W - M, y) if i else "") + head(M, y + 74, str(i + 1), 54, TEAL) + head(M + 90, y + 70, a, 38)
-        if "नदी" in b[1]:
-            pre, post = b[1].split("नदी")
-            s += text(M + 90, y + 122, b[0], 29, GREY) + (f'<text x="{M + 90}" y="{y + 162}" font-size="29" fill="{GREY}" font-family="\'{SANS}\'" xml:space="preserve">{pre}<tspan font-family="\'Kohinoor Devanagari\'">नदी</tspan>{post}</text>')
+        if "कावेरी" in b[1]:
+            pre, post = b[1].split("कावेरी")
+            s += text(M + 90, y + 122, b[0], 29, GREY) + (f'<text x="{M + 90}" y="{y + 162}" font-size="29" fill="{GREY}" font-family="\'{SANS}\'" xml:space="preserve">{pre}<tspan font-family="\'Kohinoor Devanagari\'">कावेरी</tspan>{post}</text>')
         else:
             s += rows_of(M + 90, y + 122, b, 29, 40)
     pages.append(("what-is-different", s))

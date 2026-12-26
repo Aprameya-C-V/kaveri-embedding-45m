@@ -80,7 +80,7 @@ thumbnail: https://huggingface.co/apracv/kaveri-embedding-45m/resolve/main/asset
 
 # Kaveri
 
-Kaveri is a small Indic embedding model for search. It covers 13 Indian languages and English, and it also understands Indian languages typed in English letters, such as `nadi` for नदी.
+Kaveri is a small Indic embedding model for search. It covers 13 Indian languages and English, and it also understands Indian languages typed in English letters, such as `kaveri` for कावेरी.
 
 | Parameters | Vector size | Longest input | Download | Licence |
 |:---:|:---:|:---:|:---:|:---:|
