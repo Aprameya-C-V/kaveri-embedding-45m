@@ -90,7 +90,7 @@ A small Indic embedding model. It turns text into vectors for search, and works 
 ```python
 from sentence_transformers import SentenceTransformer
 
-model = SentenceTransformer("apracv/Kaveri", trust_remote_code=True)
+model = SentenceTransformer("apracv/kaveri-embedding-45m", trust_remote_code=True)
 questions = ["ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ ಯಾವುದು?", "karnatakada rajadhani yavudu"]
 passages = ["ಬೆಂಗಳೂರು ಕರ್ನಾಟಕ ರಾಜ್ಯದ ರಾಜಧಾನಿ.", "ಮೈಸೂರು ಅರಮನೆಗೆ ಪ್ರಸಿದ್ಧವಾಗಿದೆ."]
 q = model.encode(questions, prompt_name="query", normalize_embeddings=True)

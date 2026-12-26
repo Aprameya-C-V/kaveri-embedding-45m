@@ -9,14 +9,14 @@ A small Indic embedding model. It turns text into vectors for search, and works 
 | Longest input | 512 tokens |
 | Size | 181 MB, or 47 MB in 8-bit |
 | Licence | MIT |
-| Weights | [apracv/Kaveri](https://huggingface.co/apracv/Kaveri) on Hugging Face |
+| Weights | [apracv/kaveri-embedding-45m](https://huggingface.co/apracv/kaveri-embedding-45m) on Hugging Face |
 
 ## Use
 
 ```python
 from sentence_transformers import SentenceTransformer
 
-model = SentenceTransformer("apracv/Kaveri", trust_remote_code=True)
+model = SentenceTransformer("apracv/kaveri-embedding-45m", trust_remote_code=True)
 questions = ["ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ ಯಾವುದು?", "karnatakada rajadhani yavudu"]
 passages = ["ಬೆಂಗಳೂರು ಕರ್ನಾಟಕ ರಾಜ್ಯದ ರಾಜಧಾನಿ.", "ಮೈಸೂರು ಅರಮನೆಗೆ ಪ್ರಸಿದ್ಧವಾಗಿದೆ."]
 q = model.encode(questions, prompt_name="query", normalize_embeddings=True)
