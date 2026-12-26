@@ -69,6 +69,7 @@ license: mit
 library_name: sentence-transformers
 pipeline_tag: sentence-similarity
 base_model: cidcodes/indic-e5-small
+base_model_relation: finetune
 language: [{', '.join(NAMES)}, en]
 tags: [sentence-transformers, feature-extraction, embeddings, retrieval, indic, romanized, transliteration, onnx, custom_code]
 ---
