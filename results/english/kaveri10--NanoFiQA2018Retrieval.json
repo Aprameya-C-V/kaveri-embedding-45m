@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "NanoFiQA2018Retrieval",
+ "type": "Retrieval",
+ "metric": "ndcg_at_10",
+ "split": "train",
+ "score": 0.36725,
+ "mteb": "2.28.18",
+ "seconds": 34.221972942352295
+}

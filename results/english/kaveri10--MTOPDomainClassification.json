@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "MTOPDomainClassification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "split": "test",
+ "score": 0.8898312813497491,
+ "mteb": "2.28.18",
+ "seconds": 9.74116063117981
+}

@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "ArXivHierarchicalClusteringS2S",
+ "type": "Clustering",
+ "metric": "v_measure",
+ "split": "test",
+ "score": 0.5194988769894627,
+ "mteb": "2.28.18",
+ "seconds": 35.632062911987305
+}

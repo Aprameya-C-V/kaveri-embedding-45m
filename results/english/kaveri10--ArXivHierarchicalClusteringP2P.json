@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "ArXivHierarchicalClusteringP2P",
+ "type": "Clustering",
+ "metric": "v_measure",
+ "split": "test",
+ "score": 0.5406406475095944,
+ "mteb": "2.28.18",
+ "seconds": 46.362287759780884
+}

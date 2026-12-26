@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "StackExchangeClustering.v2",
+ "type": "Clustering",
+ "metric": "v_measure",
+ "split": "test",
+ "score": 0.5388433484479964,
+ "mteb": "2.28.18",
+ "seconds": 49.519296646118164
+}

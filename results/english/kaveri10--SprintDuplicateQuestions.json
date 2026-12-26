@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "SprintDuplicateQuestions",
+ "type": "PairClassification",
+ "metric": "max_ap",
+ "split": "test",
+ "score": 0.9592861975711414,
+ "mteb": "2.28.18",
+ "seconds": 12.892237186431885
+}

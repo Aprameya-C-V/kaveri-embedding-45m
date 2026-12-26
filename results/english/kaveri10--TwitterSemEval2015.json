@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "TwitterSemEval2015",
+ "type": "PairClassification",
+ "metric": "max_ap",
+ "split": "test",
+ "score": 0.6512952179166824,
+ "mteb": "2.28.18",
+ "seconds": 26.113856554031372
+}

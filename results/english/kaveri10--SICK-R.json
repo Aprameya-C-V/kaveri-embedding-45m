@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "SICK-R",
+ "type": "STS",
+ "metric": "cosine_spearman",
+ "split": "test",
+ "score": 0.7655766260906111,
+ "mteb": "2.28.18",
+ "seconds": 4.709609031677246
+}

@@ -1,0 +1,13 @@
+{
+ "model": "small",
+ "task": "GujaratiNewsClassification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "score": 0.8053110773899848,
+ "splits": {
+  "test": {
+   "default": 0.8053110773899848
+  }
+ },
+ "mteb": "2.28.18"
+}

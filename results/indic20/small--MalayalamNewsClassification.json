@@ -1,0 +1,13 @@
+{
+ "model": "small",
+ "task": "MalayalamNewsClassification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "score": 0.7980158730158731,
+ "splits": {
+  "test": {
+   "default": 0.7980158730158731
+  }
+ },
+ "mteb": "2.28.18"
+}

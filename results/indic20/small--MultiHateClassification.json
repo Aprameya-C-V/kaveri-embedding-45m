@@ -1,0 +1,13 @@
+{
+ "model": "small",
+ "task": "MultiHateClassification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "score": 0.5824,
+ "splits": {
+  "test": {
+   "hin": 0.5824
+  }
+ },
+ "mteb": "2.28.18"
+}

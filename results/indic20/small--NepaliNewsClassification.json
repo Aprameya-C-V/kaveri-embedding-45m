@@ -1,0 +1,13 @@
+{
+ "model": "small",
+ "task": "NepaliNewsClassification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "score": 0.9388671875,
+ "splits": {
+  "train": {
+   "default": 0.9388671875
+  }
+ },
+ "mteb": "2.28.18"
+}

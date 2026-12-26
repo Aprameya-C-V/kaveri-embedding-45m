@@ -1,0 +1,13 @@
+{
+ "model": "small",
+ "task": "HindiDiscourseClassification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "score": 0.381591796875,
+ "splits": {
+  "train": {
+   "default": 0.381591796875
+  }
+ },
+ "mteb": "2.28.18"
+}

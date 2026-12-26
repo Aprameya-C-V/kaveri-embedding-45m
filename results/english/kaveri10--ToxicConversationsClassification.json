@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "ToxicConversationsClassification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "split": "test",
+ "score": 0.649365234375,
+ "mteb": "2.28.18",
+ "seconds": 14.23188591003418
+}

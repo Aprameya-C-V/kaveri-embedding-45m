@@ -1,0 +1,21 @@
+{
+ "model": "kaveri10",
+ "revision": "Kaveri10",
+ "task": "BelebeleRetrieval",
+ "scores": {
+  "asm_Beng-asm_Beng": 0.77273,
+  "ben_Beng-ben_Beng": 0.88019,
+  "guj_Gujr-guj_Gujr": 0.80676,
+  "hin_Deva-hin_Deva": 0.86228,
+  "kan_Knda-kan_Knda": 0.84907,
+  "mal_Mlym-mal_Mlym": 0.88945,
+  "mar_Deva-mar_Deva": 0.88883,
+  "npi_Deva-npi_Deva": 0.85675,
+  "ory_Orya-ory_Orya": 0.85745,
+  "pan_Guru-pan_Guru": 0.81472,
+  "tam_Taml-tam_Taml": 0.87173,
+  "tel_Telu-tel_Telu": 0.84529,
+  "urd_Arab-urd_Arab": 0.87132
+ },
+ "mteb": "2.28.18"
+}

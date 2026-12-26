@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "NanoNFCorpusRetrieval",
+ "type": "Retrieval",
+ "metric": "ndcg_at_10",
+ "split": "train",
+ "score": 0.25686,
+ "mteb": "2.28.18",
+ "seconds": 40.010157346725464
+}

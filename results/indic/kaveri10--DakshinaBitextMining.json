@@ -1,0 +1,18 @@
+{
+ "model": "kaveri10",
+ "revision": "Kaveri10",
+ "task": "DakshinaBitextMining",
+ "scores": {
+  "ben_Beng-ben_Latn": 0.8888319382005492,
+  "guj_Gujr-guj_Latn": 0.9532852082080074,
+  "hin_Deva-hin_Latn": 0.9505770263016641,
+  "kan_Knda-kan_Latn": 0.9330462647706789,
+  "mal_Mlym-mal_Latn": 0.8726722024288396,
+  "mar_Deva-mar_Latn": 0.9179166187022754,
+  "pan_Guru-pan_Latn": 0.9169079211901889,
+  "tam_Taml-tam_Latn": 0.7742465246697411,
+  "tel_Telu-tel_Latn": 0.8537746338470976,
+  "urd_Arab-urd_Latn": 0.8357898715041572
+ },
+ "mteb": "2.28.18"
+}

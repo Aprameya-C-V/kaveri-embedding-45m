@@ -1,0 +1,13 @@
+{
+ "model": "small",
+ "task": "SentimentAnalysisHindi",
+ "type": "Classification",
+ "metric": "f1",
+ "score": 0.6058872213115963,
+ "splits": {
+  "train": {
+   "default": 0.6058872213115963
+  }
+ },
+ "mteb": "2.28.18"
+}

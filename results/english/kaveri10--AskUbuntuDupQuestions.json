@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "AskUbuntuDupQuestions",
+ "type": "Reranking",
+ "metric": "map_at_1000",
+ "split": "test",
+ "score": 0.56316,
+ "mteb": "2.28.18",
+ "seconds": 16.966598987579346
+}

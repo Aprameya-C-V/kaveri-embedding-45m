@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "Banking77Classification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "split": "test",
+ "score": 0.7525324675324676,
+ "mteb": "2.28.18",
+ "seconds": 8.519044637680054
+}

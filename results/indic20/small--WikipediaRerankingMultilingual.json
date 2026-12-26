@@ -1,0 +1,14 @@
+{
+ "model": "small",
+ "task": "WikipediaRerankingMultilingual",
+ "type": "Reranking",
+ "metric": "map_at_1000",
+ "score": 0.8398950000000001,
+ "splits": {
+  "test": {
+   "bn": 0.83539,
+   "hi": 0.8444
+  }
+ },
+ "mteb": "2.28.18"
+}

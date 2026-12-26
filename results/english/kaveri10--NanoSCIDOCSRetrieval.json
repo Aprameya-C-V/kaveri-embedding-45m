@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "NanoSCIDOCSRetrieval",
+ "type": "Retrieval",
+ "metric": "ndcg_at_10",
+ "split": "train",
+ "score": 0.3166,
+ "mteb": "2.28.18",
+ "seconds": 17.519823789596558
+}

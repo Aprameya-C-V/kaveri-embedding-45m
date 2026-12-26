@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "STS13",
+ "type": "STS",
+ "metric": "cosine_spearman",
+ "split": "test",
+ "score": 0.7825596652232565,
+ "mteb": "2.28.18",
+ "seconds": 2.945686101913452
+}

@@ -1,0 +1,13 @@
+{
+ "model": "small",
+ "task": "SanskritShlokasClassification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "score": 0.6968750000000001,
+ "splits": {
+  "validation": {
+   "default": 0.6968750000000001
+  }
+ },
+ "mteb": "2.28.18"
+}

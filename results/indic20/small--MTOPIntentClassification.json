@@ -1,0 +1,16 @@
+{
+ "model": "small",
+ "task": "MTOPIntentClassification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "score": 0.5565584353327864,
+ "splits": {
+  "validation": {
+   "hi": 0.5531312127236581
+  },
+  "test": {
+   "hi": 0.5599856579419147
+  }
+ },
+ "mteb": "2.28.18"
+}

@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "TweetSentimentExtractionClassification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "split": "test",
+ "score": 0.6358234295415959,
+ "mteb": "2.28.18",
+ "seconds": 8.26418399810791
+}

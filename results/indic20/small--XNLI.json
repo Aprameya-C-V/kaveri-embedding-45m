@@ -1,0 +1,16 @@
+{
+ "model": "small",
+ "task": "XNLI",
+ "type": "PairClassification",
+ "metric": "max_ap",
+ "score": 0.7334206223811304,
+ "splits": {
+  "test": {
+   "hi": 0.7222935552756735
+  },
+  "validation": {
+   "hi": 0.7445476894865873
+  }
+ },
+ "mteb": "2.28.18"
+}

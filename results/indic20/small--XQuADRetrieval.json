@@ -1,0 +1,13 @@
+{
+ "model": "small",
+ "task": "XQuADRetrieval",
+ "type": "Retrieval",
+ "metric": "ndcg_at_10",
+ "score": 0.93587,
+ "splits": {
+  "validation": {
+   "hi": 0.93587
+  }
+ },
+ "mteb": "2.28.18"
+}

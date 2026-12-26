@@ -1,0 +1,13 @@
+{
+ "model": "small",
+ "task": "PunjabiNewsClassification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "score": 0.8203821656050956,
+ "splits": {
+  "test": {
+   "default": 0.8203821656050956
+  }
+ },
+ "mteb": "2.28.18"
+}

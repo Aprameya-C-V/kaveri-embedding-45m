@@ -1,0 +1,38 @@
+{
+ "model": "small",
+ "task": "BelebeleRetrieval",
+ "type": "Retrieval",
+ "metric": "ndcg_at_10",
+ "score": 0.7671861538461537,
+ "splits": {
+  "test": {
+   "asm_Beng-asm_Beng": 0.77273,
+   "ben_Beng-ben_Beng": 0.88019,
+   "ben_Latn-ben_Latn": 0.71793,
+   "guj_Gujr-guj_Gujr": 0.80676,
+   "hin_Deva-hin_Deva": 0.86228,
+   "hin_Latn-hin_Latn": 0.75306,
+   "kan_Knda-kan_Knda": 0.84907,
+   "mal_Mlym-mal_Mlym": 0.88945,
+   "mar_Deva-mar_Deva": 0.88883,
+   "npi_Deva-npi_Deva": 0.85675,
+   "npi_Latn-npi_Latn": 0.71609,
+   "ory_Orya-ory_Orya": 0.85745,
+   "pan_Guru-pan_Guru": 0.81472,
+   "snd_Arab-snd_Arab": 0.59671,
+   "tam_Taml-tam_Taml": 0.87173,
+   "tel_Telu-tel_Telu": 0.84529,
+   "urd_Arab-urd_Arab": 0.87132,
+   "urd_Latn-urd_Latn": 0.55361,
+   "ben_Beng-ben_Latn": 0.66126,
+   "ben_Latn-ben_Beng": 0.72701,
+   "hin_Deva-hin_Latn": 0.73219,
+   "hin_Latn-hin_Deva": 0.76684,
+   "npi_Deva-npi_Latn": 0.69775,
+   "npi_Latn-npi_Deva": 0.73807,
+   "urd_Arab-urd_Latn": 0.52734,
+   "urd_Latn-urd_Arab": 0.69241
+  }
+ },
+ "mteb": "2.28.18"
+}

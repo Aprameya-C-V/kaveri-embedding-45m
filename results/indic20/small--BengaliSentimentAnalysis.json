@@ -1,0 +1,13 @@
+{
+ "model": "small",
+ "task": "BengaliSentimentAnalysis",
+ "type": "Classification",
+ "metric": "f1",
+ "score": 0.8405158289323348,
+ "splits": {
+  "train": {
+   "default": 0.8405158289323348
+  }
+ },
+ "mteb": "2.28.18"
+}

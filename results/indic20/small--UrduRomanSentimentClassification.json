@@ -1,0 +1,13 @@
+{
+ "model": "small",
+ "task": "UrduRomanSentimentClassification",
+ "type": "Classification",
+ "metric": "f1",
+ "score": 0.43142178549491705,
+ "splits": {
+  "train": {
+   "default": 0.43142178549491705
+  }
+ },
+ "mteb": "2.28.18"
+}

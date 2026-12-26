@@ -1,0 +1,11 @@
+{
+ "model": "kaveri10",
+ "revision": "local",
+ "task": "AmazonCounterfactualClassification",
+ "type": "Classification",
+ "metric": "accuracy",
+ "split": "test",
+ "score": 0.6890144107050952,
+ "mteb": "2.28.18",
+ "seconds": 10.415362119674683
+}
