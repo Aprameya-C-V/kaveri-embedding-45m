@@ -133,7 +133,7 @@ def encoder_panel(x, y, w=440):
 
 # ---------- slides ----------
 
-TOTAL = 7
+TOTAL = 8
 
 
 def slide(n, title, sub, note):
@@ -165,6 +165,14 @@ def main():
     ms = load("results/release-int8.json")["query_ms_median_mac_cpu"]
     match = [r for r in load("runs/kannada-full/small/summary.json")["log"]][-1]["match"]
     size = 19_113_728
+    mean = lambda x: float(np.mean(list(x)))  # noqa: E731
+    english = {p.stem.split("--")[1]: load(p) for p in Path("results/mteb").glob("kaveri10--*.json")}
+    kinds = {}
+    for n, d in english.items():
+        kinds.setdefault(d["type"], []).append(100 * d["score"])
+    twenty = {load(p)["task"] for p in Path("results/indic20").glob("small--*.json")}
+    count = len(twenty | set(english) | set(TASKS)) + 1  # IndicQA is run outside MTEB
+    print("public tasks", count, "=", len(twenty), "MTEB Indic +", len(set(english) - twenty), "English +", sorted(set(TASKS) - twenty - set(english)), "+ IndicQA", {k: len(v) for k, v in kinds.items()})
 
     # logo and page figures
     save(OUT / "logo.svg", 512, 512, mark(0, 0, 512), None)
@@ -187,8 +195,9 @@ def main():
     s = mark(M - 44, 100, 230, name="c") + head(M - 6, 470, "Kaveri", 176) + rows_of(M, 550, ["A small embedding model for Indic search"], 42, 50, INK, weight=500)
     s += text(M, 604, "13 Indian languages and English, including English-letter typing", 30, GREY) + line(M, 650, W - M, 650)
     s += words(M + 105, 726, 237, 86, 4, 45) + text(M, 960, "“Kaveri” in ten scripts, and its two English spellings", 25, GREY) + line(M, 992, W - M, 992)
-    for i, (a, b) in enumerate(((f"~{place} of {len(board) + 1}", ["MTEB Indic,", "our estimate"]), ("45.3M", ["parameters", "in total"]), ("47 MB", ["8-bit", "download"]))):
-        s += head(M + i * 330, 1078, a, 56) + rows_of(M + i * 330, 1124, b, 28, 36)
+    for i, (a, b) in enumerate(((str(count), ["public benchmark", "tasks tested"]), (f"{mean(ind['BelebeleRetrieval'].values()):.1f}", ["Belebele search,", f"{len(ind['BelebeleRetrieval'])} languages"]),
+                                (f"{mean(ind['DakshinaBitextMining'].values()):.1f}", ["Dakshina spellings,", f"{len(ind['DakshinaBitextMining'])} languages"]))):
+        s += head(M + i * 330, 1078, a, 60) + rows_of(M + i * 330, 1124, b, 28, 36)
     pages.append(("cover", s + line(M, 1204, W - M, 1204) + text(M, 1262, "huggingface.co/apracv/kaveri-embedding-45m", 28, INK, 500)))
 
     # 2. what is different
@@ -212,8 +221,32 @@ def main():
     s += encoder_panel(M, 322, 440) + switch_panel(560, 322) + arrow([(780, 702), (780, 752)]) + weight_panel(560, 752)
     pages.append(("architecture", s))
 
-    # 4. size against score
-    s = slide(4, "Strong for its size", "MTEB Indic Elo against active parameters. Up and left is better.",
+    # 4. everything it was tested on
+    s = slide(4, f"Tested on {count} public tasks", "Average scores out of 100", "Every task is counted once: Belebele and IndicCrosslingualSTS are also part of MTEB Indic. We ran all tests ourselves. More detail is on the model page.")
+    qa = load("results/release-int8.json")["indicqa-native"]["full"]
+    lines = [("Indian languages", None, None), ("Belebele", f"Search, {len(ind['BelebeleRetrieval'])} languages", mean(ind["BelebeleRetrieval"].values())),
+             ("Dakshina", f"English-letter spellings, {len(ind['DakshinaBitextMining'])} languages", mean(ind["DakshinaBitextMining"].values())),
+             ("IndicSentiment", f"Sentiment, {len(ind['IndicSentimentClassification'])} languages", mean(ind["IndicSentimentClassification"].values())), ("IndicQA", "Search, Kannada", qa),
+             ("MASSIVE", f"Intent, {len(ind['MassiveIntentClassification'])} languages", mean(ind["MassiveIntentClassification"].values())),
+             ("IndicCrosslingualSTS", f"Meaning match, {len(ind['IndicCrosslingualSTS'])} languages", mean(ind["IndicCrosslingualSTS"].values())), ("MTEB Indic", "20 tasks in 7 groups", "slide 6"),
+             ("English", None, None), ("NanoBEIR", "Search, 13 tasks", mean(100 * d["score"] for n, d in english.items() if n.startswith("Nano"))),
+             ("MTEB tasks", f"Sentence similarity, {len(kinds['STS'])} tasks", mean(kinds["STS"])), ("MTEB tasks", f"Classification, {len(kinds['Classification'])} tasks", mean(kinds["Classification"])),
+             ("MTEB tasks", f"Sentence pairs, {len(kinds['PairClassification'])} tasks", mean(kinds["PairClassification"])), ("MTEB tasks", f"Clustering, {len(kinds['Clustering'])} tasks", mean(kinds["Clustering"])),
+             ("MTEB task", "Reranking, 1 task", mean(kinds["Reranking"]))]
+    y = 330
+    for a, b, v in lines:
+        if b is None:
+            s += text(M, y + 34, a, 26, TEAL, 700) + line(M, y + 52, W - M, y + 52, INK)
+            y += 54
+            continue
+        s += text(M, y + 38, a, 28, INK, 500) + text(M + 330, y + 38, b, 26, GREY)
+        s += head(W - M, y + 39, f"{v:.1f}", 32, anchor="end") if isinstance(v, float) else text(W - M, y + 38, v, 25, GREY, anchor="end")
+        s += line(M, y + 57, W - M, y + 57)
+        y += 58
+    pages.append(("benchmarks", s))
+
+    # 7. size against score
+    s = slide(7, "Strong for its size", "MTEB Indic Elo against active parameters. Up and left is better.",
               "Kaveri’s Elo is our own estimate from running all 20 tasks, usually within 56 points, not an official ranking. Active size leaves out the word table. "
               "Board of 26 December 2026, Elo above 800.")
     x0, x1, y0, y1 = 165, W - M, 1065, 345
@@ -237,7 +270,7 @@ def main():
     pages.append(("size-vs-score", s + head(x - 28, y - 6, "Kaveri", 36, anchor="end") + text(x - 28, y + 26, f"~{round(elo / 5) * 5:,}", 25, GREY, anchor="end")))
 
     # 5. twenty tasks
-    s = slide(5, "All 20 MTEB Indic tasks", "Average score in each group, out of 100",
+    s = slide(6, "All 20 MTEB Indic tasks", "Average score in each group, out of 100",
               f"We ran the tasks ourselves. XQuAD, one of the two retrieval tasks, overlaps with Kaveri’s training data and lifts that average. Median of {len(board)} ranked models, many not built for Indian languages.")
     s += rect(M, 312, 26, 20, TEAL, r=3) + text(M + 38, 331, "Kaveri", 26) + line(M + 168, 306, M + 168, 338, INK, 5) + text(M + 184, 331, "Median of ranked models", 26)
     for i, (k, v) in enumerate(zip(ORDER, mine)):
@@ -247,7 +280,7 @@ def main():
     pages.append(("mteb-indic", s))
 
     # 6. every language
-    s = slide(6, "Results by language", "Five tests, out of 100. Darker is higher.",
+    s = slide(5, "Results by language", "Five tests, out of 100. Darker is higher.",
               "Belebele (nDCG@10), Dakshina (F1), IndicCrosslingualSTS (Spearman), MASSIVE and IndicSentiment (accuracy). Dash: not covered by the test.")
     left, cw, rh, top = M + 200, 144, 62, 372
     for j, c in enumerate(("Search", "Typed", "Meaning", "Intent", "Sentiment")):
@@ -261,7 +294,7 @@ def main():
     pages.append(("languages", s))
 
     # 7. try it
-    s = slide(7, "Try it in your language", "Free to use, MIT licence", "Speed is the 8-bit version on an Apple Silicon Mac mini, using the CPU.")
+    s = slide(8, "Try it in your language", "Free to use, MIT licence", "Speed is the 8-bit version on an Apple Silicon Mac mini, using the CPU.")
     code = [("from sentence_transformers import SentenceTransformer", 0), ("", 0), ("model = SentenceTransformer(", 0), ('"apracv/kaveri-embedding-45m",', 1), ("trust_remote_code=True)", 1), ("", 0),
             ("q = model.encode(question,", 0), ('prompt_name="query")', 1), ("d = model.encode(passages,", 0), ('prompt_name="document")', 1), ("scores = model.similarity(q, d)", 0)]
     s += rect(M, 320, W - 2 * M, 540, PALE, LINE) + "".join(text(M + 34 + 60 * k, 384 + i * 43, c, 26, INK, 400, font="Menlo") for i, (c, k) in enumerate(code))
@@ -269,6 +302,8 @@ def main():
         x, y = M + (i % 2) * 480, 900 + (i // 2) * 160
         s += line(x, y, x + 440, y) + head(x, y + 70, a, 50) + text(x, y + 112, b, 28, GREY)
     pages.append(("try-it", s))
+    order = ["cover", "what-is-different", "architecture", "benchmarks", "languages", "mteb-indic", "size-vs-score", "try-it"]
+    pages = [(n, dict(pages)[n]) for n in order]
     assert len(pages) == TOTAL
 
     for p in POST.glob("*.png"):
