@@ -58,9 +58,7 @@ All scores are out of 100, and higher is better.
 
 ### MTEB Indic
 
-We ran all 20 tasks. **Our estimated Elo is about 1235, which would place Kaveri around 21 of 138 models** on the board as of 26 December 2026. By that estimate, it is on the Pareto frontier for active parameters (19.1M, which leaves out the word table).
-
-> This is our own estimate, not an official ranking. We worked it out from the board's published averages, and for models above 1,000 the method is usually within 56 points. One retrieval task, XQuAD (93.6), overlaps with Kaveri's training data and flatters the retrieval average.
+We ran all 20 tasks ourselves. One of the two retrieval tasks, XQuAD (93.6), overlaps with Kaveri's training data and lifts the retrieval average.
 
 | Kind of task | Tasks | Average |
 |---|---:|---:|

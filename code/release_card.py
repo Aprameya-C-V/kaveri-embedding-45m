@@ -6,8 +6,6 @@ from pathlib import Path
 import numpy as np
 from safetensors.torch import load_file
 
-from elo_estimate import estimate
-
 MODEL = Path("release/Kaveri")
 NAMES = dict(zip("as bn gu hi kn ml mr ne or pa ta te ur".split(),
                  "Assamese Bengali Gujarati Hindi Kannada Malayalam Marathi Nepali Odia Punjabi Tamil Telugu Urdu".split()))
@@ -59,9 +57,6 @@ def main():
     assert sum(map(len, groups.values())) == 20
     order = ["BitextMining", "Classification", "Clustering", "PairClassification", "Reranking", "Retrieval", "STS"]
     label = ["Matching translations", "Classification", "Clustering", "Sentence-pair meaning", "Reranking", "Retrieval", "Meaning match"]
-    board = load("data/mteb-indic-board.json")
-    elo = estimate([mean(groups[k]) for k in order])
-    place = 1 + sum(b[2] > elo for b in board)
     xquad = 100 * load("results/indic20/small--XQuADRetrieval.json")["score"]
     twenty = "\n".join(f"| {n} | {len(groups[k])} | {mean(groups[k]):.1f} |" for k, n in zip(order, label))
     mb = lambda p: f"{(MODEL / p).stat().st_size / 1e6:.0f} MB"  # noqa: E731
@@ -136,9 +131,7 @@ All scores are out of 100, and higher is better.
 
 ### MTEB Indic
 
-We ran all 20 tasks. **Our estimated Elo is about {round(elo / 5) * 5:.0f}, which would place Kaveri around {place} of {len(board) + 1} models** on the board as of 26 December 2026. By that estimate, it is on the Pareto frontier for active parameters ({total - words:.1f}M, which leaves out the word table).
-
-> This is our own estimate, not an official ranking. We worked it out from the board's published averages, and for models above 1,000 the method is usually within 56 points. One retrieval task, XQuAD ({xquad:.1f}), overlaps with Kaveri's training data and flatters the retrieval average.
+We ran all 20 tasks ourselves. One of the two retrieval tasks, XQuAD ({xquad:.1f}), overlaps with Kaveri's training data and lifts the retrieval average.
 
 | Kind of task | Tasks | Average |
 |---|---:|---:|
