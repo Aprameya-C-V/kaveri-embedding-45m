@@ -72,85 +72,106 @@ base_model: cidcodes/indic-e5-small
 base_model_relation: finetune
 language: [{', '.join(NAMES)}, en]
 tags: [sentence-transformers, feature-extraction, embeddings, retrieval, indic, romanized, transliteration, onnx, custom_code]
+thumbnail: https://huggingface.co/apracv/kaveri-embedding-45m/resolve/main/assets/social.png
 ---
+
+![Kaveri, a small Indic embedding model for 13 Indian languages and English](assets/banner.png)
 
 # Kaveri
 
-A small Indic embedding model. It turns text into vectors for search, and works across 13 Indian languages and English, including Indian languages typed in English letters.
+Kaveri is a small Indic embedding model for search. It covers 13 Indian languages and English, and it also understands Indian languages typed in English letters, such as `nadi` for नदी.
 
-| | |
-|---|---|
-| Parameters | {total:.1f}M ({total - words:.1f}M without the word table) |
-| Vector size | 384 |
-| Longest input | 512 tokens |
-| Size | {mb('model.safetensors')}, or {mb('onnx/model_quantized.onnx')} in 8-bit |
-| Licence | MIT |
+| Parameters | Vector size | Longest input | Download | Licence |
+|:---:|:---:|:---:|:---:|:---:|
+| **{total:.1f}M** | **384** | **512 tokens** | **{mb('model.safetensors')}**, or **{mb('onnx/model_quantized.onnx')}** in 8-bit | **MIT** |
 
-## Use
+[Quick start](#quick-start) · [How it works](#how-it-works) · [Results](#results) · [Limits](#limits) · [Credits](CREDITS.md)
+
+## Quick start
+
+```bash
+pip install sentence-transformers
+```
 
 ```python
 from sentence_transformers import SentenceTransformer
 
 model = SentenceTransformer("apracv/kaveri-embedding-45m", trust_remote_code=True)
-questions = ["ಕರ್ನಾಟಕದ ರಾಜಧಾನಿ ಯಾವುದು?", "karnatakada rajadhani yavudu"]
-passages = ["ಬೆಂಗಳೂರು ಕರ್ನಾಟಕ ರಾಜ್ಯದ ರಾಜಧಾನಿ.", "ಮೈಸೂರು ಅರಮನೆಗೆ ಪ್ರಸಿದ್ಧವಾಗಿದೆ."]
+
+questions = ["भारत की राजधानी क्या है?", "bharat ki rajdhani kya hai", "இந்தியாவின் தலைநகரம் எது?"]
+passages = ["नई दिल्ली भारत की राजधानी है।", "गंगा भारत की सबसे लंबी नदी है।"]
+
 q = model.encode(questions, prompt_name="query", normalize_embeddings=True)
 d = model.encode(passages, prompt_name="document", normalize_embeddings=True)
-print(q @ d.T)
+print(q @ d.T)  # the first passage scores highest for all three questions
 ```
 
-Always use the `query` and `document` prompts. `trust_remote_code` is needed because the architecture is in `modeling_kaveri.py`. The files in `onnx/` run without it: add `query: ` or `passage: ` in front of each text yourself.
+- **Prompts:** always use `query` for questions and `document` for passages.
+- **Remote code:** `trust_remote_code` is needed because the architecture is in `modeling_kaveri.py`.
+- **ONNX:** the files in `onnx/` run without it. Add `query: ` or `passage: ` in front of each text yourself.
 
-## Architecture
+## How it works
 
-```mermaid
-flowchart LR
-    A[Text] --> B[Tokens]
-    B --> C{{Any Indic-script token?}}
-    C -->|Yes| D[{cfg['num_hidden_layers']}-layer encoder]
-    C -->|No| E[Same encoder + low-rank add-on]
-    D --> F[Mean pooling]
-    E --> F
-    F --> G[384-dim vector]
-```
+![Text with Indic-script letters uses the main weights. Everything else also uses a small add-on. Both produce one 384-number vector.](assets/architecture.png)
 
-Kaveri has a **script switch**. Text with Indic-script characters uses the main weights only. Other text, such as English or an Indian language typed in English letters, also uses a rank-{cfg['addon_rank']} add-on in every layer. This improves English-letter typing without changing how Indic scripts are read.
+Kaveri has a **script switch**. It checks each text for Indic-script letters and picks a path:
 
-- **Main weights, {total - addon:.1f}M:** cut from a 12-layer model to {cfg['num_hidden_layers']} layers, then trained to copy it on text in 13 Indian languages.
-- **Add-on, {addon:.1f}M:** started as a compressed copy of the difference between two earlier versions, then trained with the rest so that English-letter spellings land near the native-script text.
+- **Main weights, {total - addon:.1f}M.** Used alone when a text has Indic-script letters. They were cut from a 12-layer model to {cfg['num_hidden_layers']} layers, then trained to copy it on text in 13 Indian languages.
+- **Add-on, {addon:.1f}M.** A rank-{cfg['addon_rank']} addition to every layer, used for all other text. It was trained so that English-letter spellings land near the native-script text.
 
-Urdu is written in Arabic script, so it takes the add-on path.
+The add-on helps English-letter typing without changing how Indic scripts are read. Urdu is written in Arabic script, so it takes the add-on path.
 
-## Results across Indian languages
+## Results
 
-All scores are out of 100. A dash means the benchmark does not cover that language.
+All scores are out of 100, and higher is better.
 
-{table}
+![Search scores for 13 Indian languages on Belebele, from {max(ind['BelebeleRetrieval'].values()):.1f} down to {min(ind['BelebeleRetrieval'].values()):.1f}](assets/languages.png)
 
-Search is Belebele (nDCG@10). Typed spellings is Dakshina, matching sentences to spellings typed by native speakers (F1). Meaning match is IndicCrosslingualSTS, English against each language (Spearman). Intent is MASSIVE and sentiment is IndicSentiment (accuracy). All were run with MTEB {load('results/indic/kaveri10--BelebeleRetrieval.json')['mteb']}.
+### MTEB Indic
 
-## MTEB Indic, all 20 tasks
+We ran all 20 tasks. **Our estimated Elo is about {round(elo / 5) * 5:.0f}, which would place Kaveri around {place} of {len(board) + 1} models** on the board as of 26 December 2026. By that estimate, it is on the Pareto frontier for active parameters ({total - words:.1f}M, which leaves out the word table).
+
+> This is our own estimate, not an official ranking. We worked it out from the board's published averages, and for models above 1,000 the method is usually within 56 points. One retrieval task, XQuAD ({xquad:.1f}), overlaps with Kaveri's training data and flatters the retrieval average.
 
 | Kind of task | Tasks | Average |
 |---|---:|---:|
 {twenty}
 
-**Estimated Elo: about {round(elo / 5) * 5:.0f}, which would place it around {place} of {len(board) + 1}** ranked models on the board as of 26 December 2026. By that estimate, Kaveri is on the Pareto frontier for active parameters, which leaves out the word table.
+### Every language
 
-This is our own estimate, not an official ranking. We ran the tasks ourselves and worked out the Elo from the board's published averages. For models above 1,000 the method is usually within 56 points. One retrieval task, XQuAD ({xquad:.1f}), overlaps with Kaveri's training data and flatters the retrieval average.
+{table}
 
-## Same question, any script
+<details>
+<summary>What these tests measure</summary>
 
-{len(h['kn'])} Belebele questions, asked three ways. The score is how often the right passage comes first.
+| Column | Test | Score |
+|---|---|---|
+| Search | Belebele: find the passage that answers a question | nDCG@10 |
+| Typed spellings | Dakshina: match sentences to spellings typed by native speakers | F1 |
+| Meaning match | IndicCrosslingualSTS: English against each language | Spearman |
+| Intent | MASSIVE | Accuracy |
+| Sentiment | IndicSentiment | Accuracy |
+
+A dash means the test does not cover that language. All were run with MTEB {load('results/indic/kaveri10--BelebeleRetrieval.json')['mteb']}.
+
+</details>
+
+<details>
+<summary>The same question in native script, English letters and English</summary>
+
+{len(h['kn'])} Belebele questions, asked three ways. The score is how often the right passage comes first. We ran this for two languages.
 
 | Passages | Native script | English letters | English | Right all three ways |
 |---|---:|---:|---:|---:|
-| Kannada | {pct(h['kn'])} | {pct(h['kn-latin'])} | {pct(h['en'])} | {three(h, 'kn'):.1f} |
 | Hindi | {pct(hh['hi'])} | {pct(hh['hi-latin'])} | {pct(hh['en'])} | {three(hh, 'hi'):.1f} |
+| Kannada | {pct(h['kn'])} | {pct(h['kn-latin'])} | {pct(h['en'])} | {three(h, 'kn'):.1f} |
 
-The English-letter questions here were made by a tool, and Kaveri was trained on spellings from the same tool. Real typing may score differently.
+The English-letter questions were made by a tool, and Kaveri was trained on spellings from the same tool. Real typing may score differently.
 
-## General English
+</details>
+
+<details>
+<summary>General English</summary>
 
 | Kind of task | Tasks | Average |
 |---|---:|---:|
@@ -161,28 +182,47 @@ The English-letter questions here were made by a tool, and Kaveri was trained on
 
 If you only need English search, a model built for English will serve you better.
 
-## 8-bit version
+</details>
+
+<details>
+<summary>8-bit version</summary>
 
 | Search test (nDCG@10) | Full | 8-bit |
 |---|---:|---:|
 {small}
 
-A single question takes about {q8['query_ms_median_mac_cpu']:.0f} ms on an Apple Silicon Mac mini, using the CPU.
+One question takes about {q8['query_ms_median_mac_cpu']:.1f} ms on an Apple Silicon Mac mini, using the CPU.
+
+</details>
 
 ## Limits
 
-- Search training used Kannada, Hindi and English pairs, and some Tamil. The other languages learned from plain text only.
-- Meaning match is weak for Odia ({ind['IndicCrosslingualSTS']['or']:.1f}) and Urdu ({ind['IndicCrosslingualSTS']['ur']:.1f}).
+**Where it is weaker**
 - Native script is much more reliable than English letters for search.
-- The Kannada, Hindi and Tamil training passages were machine translated.
+- Meaning match is weak for Odia ({ind['IndicCrosslingualSTS']['or']:.1f}) and Urdu ({ind['IndicCrosslingualSTS']['ur']:.1f}).
 - Training used at most 192 tokens per text, so longer texts are less tested.
-- Test scores were seen during development and helped decide which version to release.
+
+**How it was trained**
+- Search training used Kannada, Hindi and English pairs, and some Tamil. The other languages learned from plain text only.
+- The Kannada, Hindi and Tamil training passages were machine translated.
+
+**How to read the scores**
+- We saw test scores during development, and they helped decide which version to release.
 - Some training data comes from SQuAD, so scores on SQuAD-based tests such as XQuAD are not a fair comparison.
-- Some MTEB Indic tasks use Wikipedia, and so did training. Paragraphs that exactly matched a benchmark text were removed first.
+- Some MTEB Indic tasks use Wikipedia, and so did training. We removed paragraphs that exactly matched a benchmark text.
 
 ## Licence and credits
 
 MIT. The starting model, teacher and datasets are listed in [CREDITS.md](CREDITS.md).
+
+```bibtex
+@misc{{kaveri2026,
+  title  = {{Kaveri: a small Indic embedding model}},
+  author = {{The Kaveri authors}},
+  year   = {{2026}},
+  url    = {{https://huggingface.co/apracv/kaveri-embedding-45m}}
+}}
+```
 """
     (MODEL / "README.md").write_text(card)
     print(table)
