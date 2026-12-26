@@ -137,6 +137,19 @@ We ran all 20 tasks ourselves. One of the two retrieval tasks, XQuAD ({xquad:.1f
 |---|---:|---:|
 {twenty}
 
+### Place against published scores
+
+Other models' scores come from [MTEB's results repository](https://github.com/embeddings-benchmark/results) on 26 December 2026. We ran Kaveri ourselves, and it is not listed on the leaderboard. Only models with a score for every one of the same languages or tasks count.
+
+| Benchmark | Kaveri | Among all models | Among models up to 300M parameters |
+|---|---:|---:|---:|
+| Belebele, search in 13 Indian languages | 85.1 | 41 of 210 | **1 of 95** |
+| MASSIVE, intent in 7 Indian languages | 58.4 | 51 of 223 | 7 of 100 |
+| IndicCrosslingualSTS, 12 Indian languages | 50.9 | 18 of 51 | 4 of 20 |
+| NanoBEIR, English search | 52.6 | 31 of 35 | 12 of 15 |
+
+The last column leaves out models whose size is not recorded. On Belebele, seven of those score higher. Dakshina has no published scores from other models, so it has no place here.
+
 ### Every language
 
 {table}

@@ -8,13 +8,13 @@ from pathlib import Path
 
 import numpy as np
 
-from elo_estimate import estimate
 from release_card import NAMES, TASKS, lang
 
 OUT, POST = Path("release/Kaveri/assets"), Path("release/linkedin")
 INK, GREY, LINE, PALE, TEAL, GOLD, DOT = "#12262C", "#56676C", "#D5DEDF", "#F3F7F7", "#00857B", "#C97400", "#B4C1C4"
 SANS = "Helvetica Neue"
 W, H, M = 1080, 1350, 80
+CAP = 3e8  # size group for the Belebele place
 WORDS = [("कावेरी", "Kohinoor Devanagari"), ("কাবেরী", "Kohinoor Bangla"), ("ਕਾਵੇਰੀ", "Mukta Mahee"), ("કાવેરી", "Kohinoor Gujarati"), ("କାବେରୀ", "Oriya Sangam MN"),
          ("காவிரி", "Mukta Malar"), ("కావేరి", "Kohinoor Telugu"), ("ಕಾವೇರಿ", "Noto Sans Kannada"), ("കാവേരി", "Malayalam Sangam MN"), ("کاویری", "Noto Nastaliq Urdu"),
          ("Kaveri", SANS), ("Cauvery", SANS)]
@@ -152,20 +152,23 @@ def bars(rows, x, y, w, step, thick, size):
 
 
 def main():
-    board, active = load("data/mteb-indic-board.json"), load("data/mteb-indic-active.json")
+    board = load("data/mteb-indic-board.json")
     groups = {}
     for p in Path("results/indic20").glob("small--*.json"):
         d = load(p)
         groups.setdefault(d["type"], []).append(100 * d["score"])
     assert sum(map(len, groups.values())) == 20
     mine = [float(np.mean(groups[k])) for k in ORDER]
-    elo = estimate(mine)
-    place = 1 + sum(b[2] > elo for b in board)
     ind = {t: {lang(k): 100 * v for k, v in load(f"results/indic/kaveri10--{t}.json")["scores"].items()} for t in TASKS}
     ms = load("results/release-int8.json")["query_ms_median_mac_cpu"]
     match = [r for r in load("runs/kannada-full/small/summary.json")["log"]][-1]["match"]
-    size = 19_113_728
+    public = load("data/public-scores.json")["BelebeleRetrieval"]
     mean = lambda x: float(np.mean(list(x)))  # noqa: E731
+    search = mean(ind["BelebeleRetrieval"].values())
+    group = [v[1] for v in public.values() if v[0] and v[0] <= CAP]
+    hidden = sum(v[1] > search for v in public.values() if not v[0])
+    assert max(group) < search
+    print("Belebele place", 1 + sum(v[1] > search for v in public.values()), "of", len(public) + 1, "| up to 300M: 1 of", len(group) + 1, "| size unknown and higher", hidden)
     english = {p.stem.split("--")[1]: load(p) for p in Path("results/mteb").glob("kaveri10--*.json")}
     kinds = {}
     for n, d in english.items():
@@ -195,7 +198,7 @@ def main():
     s = mark(M - 44, 100, 230, name="c") + head(M - 6, 470, "Kaveri", 176) + rows_of(M, 550, ["A small embedding model for Indic search"], 42, 50, INK, weight=500)
     s += text(M, 604, "13 Indian languages and English, including English-letter typing", 30, GREY) + line(M, 650, W - M, 650)
     s += words(M + 105, 726, 237, 86, 4, 45) + text(M, 960, "“Kaveri” in ten scripts, and its two English spellings", 25, GREY) + line(M, 992, W - M, 992)
-    for i, (a, b) in enumerate(((str(count), ["public benchmark", "tasks tested"]), (f"{mean(ind['BelebeleRetrieval'].values()):.1f}", ["Belebele search,", f"{len(ind['BelebeleRetrieval'])} languages"]),
+    for i, (a, b) in enumerate(((str(count), ["public benchmark", "tasks tested"]), ("No. 1", ["on Belebele, of models", "up to 300M parameters"]),
                                 (f"{mean(ind['DakshinaBitextMining'].values()):.1f}", ["Dakshina spellings,", f"{len(ind['DakshinaBitextMining'])} languages"]))):
         s += head(M + i * 330, 1078, a, 60) + rows_of(M + i * 330, 1124, b, 28, 36)
     pages.append(("cover", s + line(M, 1204, W - M, 1204) + text(M, 1262, "huggingface.co/apracv/kaveri-embedding-45m", 28, INK, 500)))
@@ -245,29 +248,27 @@ def main():
         y += 58
     pages.append(("benchmarks", s))
 
-    # 7. size against score
-    s = slide(7, "Strong for its size", "MTEB Indic Elo against active parameters. Up and left is better.",
-              "Kaveri’s Elo is our own estimate from running all 20 tasks, usually within 56 points, not an official ranking. Active size leaves out the word table. "
-              "Board of 26 December 2026, Elo above 800.")
-    x0, x1, y0, y1 = 165, W - M, 1065, 345
-    px = lambda v: x0 + (x1 - x0) * (math.log10(v) - math.log10(3e6)) / (math.log10(2e10) - math.log10(3e6))  # noqa: E731
-    py = lambda v: y0 - (y0 - y1) * (v - 800) / 900  # noqa: E731
-    for v in range(800, 1701, 200):
-        s += line(x0, py(v), x1, py(v)) + text(x0 - 16, py(v) + 9, f"{v:,}", 25, GREY, anchor="end")
-    for v, n in ((1e7, "10M"), (1e8, "100M"), (1e9, "1B"), (1e10, "10B")):
+    # 7. size against published search scores
+    known = {k: v for k, v in public.items() if v[0]}
+    s = slide(7, "Strong for its size", "Belebele search in 13 Indian languages. Up and left is better.",
+              f"Scores other models published in MTEB’s results repository, 26 December 2026. We ran Kaveri ourselves. {len(public) - len(known)} models with no known size are left out, {hidden} of them higher. Scores under 30 are not drawn.")
+    x0, x1, y0, y1 = 150, W - M, 1065, 345
+    px = lambda v: x0 + (x1 - x0) * (math.log10(v) - math.log10(1.5e7)) / (math.log10(4e10) - math.log10(1.5e7))  # noqa: E731
+    py = lambda v: y0 - (y0 - y1) * (v - 30) / 70  # noqa: E731
+    s += rect(x0, y1, px(CAP) - x0, y0 - y1, PALE, r=0)
+    for v in range(30, 101, 10):
+        s += line(x0, py(v), x1, py(v)) + text(x0 - 16, py(v) + 9, str(v), 25, GREY, anchor="end")
+    for v, n in ((3e7, "30M"), (1e8, "100M"), (3e8, "300M"), (1e9, "1B"), (1e10, "10B")):
         s += text(px(v), y0 + 40, n, 25, GREY, anchor="middle")
-    s += text((x0 + x1) / 2, y0 + 82, "Active parameters", 26, GREY, anchor="middle")
-    sized = {k: v for k, v in active.items() if v[1] and v[0] > 800}
-    assert not [k for k, v in sized.items() if v[1] <= size and v[0] >= elo]
-    s += "".join(f'<circle cx="{px(v[1]):.1f}" cy="{py(v[0]):.1f}" r="8" fill="{DOT}" stroke="#fff" stroke-width="2"/>' for v in sized.values())
-    for k, n, dx, dy, an in (("cidcodes/indic-e5-small", "Indic E5 Small", 18, -14, "start"), ("hotchpotch/bekko-embedding-v1-a8m", "bekko a8m", 0, 38, "middle"),
-                             ("intfloat/multilingual-e5-large-instruct", "mE5 Large Instruct", -14, -18, "end"), ("bharatgenai/Param2-Embedding-1.4B", "Param2 1.4B", -16, -14, "end"),
-                             ("ibm-granite/granite-embedding-107m-multilingual", "Granite 107M", 34, 38, "end")):
-        x, y = px(active[k][1]), py(active[k][0])
+    s += text((x0 + x1) / 2, y0 + 82, "Parameters", 26, GREY, anchor="middle") + line(px(CAP), y1, px(CAP), y0, GREY)
+    s += "".join(f'<circle cx="{px(v[0]):.1f}" cy="{py(v[1]):.1f}" r="8" fill="{DOT}" stroke="#fff" stroke-width="2"/>' for v in known.values() if v[1] >= 30)
+    for k, n, dx, dy, an in (("cidcodes__indic-e5-small", "Indic E5 Small", 0, 36, "middle"), ("intfloat__multilingual-e5-small", "mE5 Small", -4, 36, "end"),
+                             ("bharatgenai__Param2-Embedding-1.4B", "Param2 1.4B", 0, -18, "middle")):
+        x, y = px(known[k][0]), py(known[k][1])
         s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{GREY}" stroke="#fff" stroke-width="2"/>' + text(x + dx, y + dy, n, 24, GREY, 500, an)
-    x, y = px(size), py(elo)
-    s += line(x, py(elo - 56), x, py(elo + 56), TEAL, 4) + f'<circle cx="{x:.1f}" cy="{y:.1f}" r="16" fill="{TEAL}" stroke="#fff" stroke-width="4"/>'
-    pages.append(("size-vs-score", s + head(x - 28, y - 6, "Kaveri", 36, anchor="end") + text(x - 28, y + 26, f"~{round(elo / 5) * 5:,}", 25, GREY, anchor="end")))
+    x, y = px(45_334_272), py(search)
+    s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="16" fill="{TEAL}" stroke="#fff" stroke-width="4"/>' + head(x, y - 60, "Kaveri", 36, anchor="middle") + text(x, y - 28, f"{search:.1f}", 26, GREY, anchor="middle")
+    pages.append(("size-vs-score", s))
 
     # 5. twenty tasks
     s = slide(6, "All 20 MTEB Indic tasks", "Average score in each group, out of 100",
@@ -316,7 +317,7 @@ def main():
     subprocess.run(["rsvg-convert", "-f", "pdf", "-o", str(POST / "kaveri-carousel.pdf"), *map(str, svgs)], check=True)
     for f in svgs:
         f.unlink()
-    print("elo", round(elo), "place", place, "match", match, "dots", len(sized))
+    print("match", match)
 
 
 if __name__ == "__main__":
