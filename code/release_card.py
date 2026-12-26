@@ -231,7 +231,7 @@ MIT. The starting model, teacher and datasets are listed in [CREDITS.md](CREDITS
 ```bibtex
 @misc{{kaveri2026,
   title  = {{Kaveri: a small Indic embedding model}},
-  author = {{The Kaveri authors}},
+  author = {{{{Aprameya C V}}}},
   year   = {{2026}},
   url    = {{https://huggingface.co/apracv/kaveri-embedding-45m}}
 }}
