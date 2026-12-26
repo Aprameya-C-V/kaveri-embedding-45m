@@ -1,4 +1,4 @@
-"""Draw the Kaveri logo, banner, page figures and LinkedIn images from the result files."""
+"""Draw the Kaveri logo, banner and page figures from the result files."""
 
 import json
 import subprocess
@@ -85,8 +85,6 @@ def main():
     rows = sorted(((NAMES[lang(k)], 100 * v) for k, v in score["scores"].items()), key=lambda r: -r[1])
     assert len(rows) == 13
 
-    ms = json.loads(Path("results/release-int8.json").read_text())["query_ms_median_mac_cpu"]
-
     save(OUT / "logo.svg", 512, 512, mark(0, 0, 512), None)
     save(OUT / "logo.png", 512, 512, mark(0, 0, 512), None, 2)
     save(OUT / "logo-tile.png", 512, 512, mark(26, 26, 460), NIGHT, 2)
@@ -96,10 +94,6 @@ def main():
     save(OUT / "banner.png", 1600, 480, mark(46, 62, 250) + head(290, 232, "Kaveri", 150)
          + lines(98, 350, ["A small Indic embedding model", "for 13 Indian languages and English"], 36, 50, fill=SOFT)
          + words(960, 130, 172, 130, 4, 70), scale=2)
-    save(OUT / "social.png", 1200, 630, mark(40, 40, 210) + head(245, 184, "Kaveri", 126)
-         + lines(84, 318, ["A small Indic embedding", "model for 13 Indian", "languages and English"], 40, 54)
-         + text(84, 548, "45.3M parameters  ·  MIT licence", 28, SOFT) + words(730, 150, 180, 130, 3, 68), scale=2)
-
     fig = box(50, 120, 330, 130, "नदी   நதி   ನದಿ", "", TEAL, 46).replace("'Baloo 2'", "'Baloo 2', 'Baloo Thambi 2', 'Baloo Tamma 2'") + box(50, 370, 330, 130, "nadi   river   ندی", "", GOLD, 46)
     fig += text(215, 92, "Has Indic-script letters", 27, SOFT, anchor="middle") + text(215, 542, "Everything else", 27, SOFT, anchor="middle")
     fig += flow("M398 185 H560", TEAL) + flow("M398 435 H560", GOLD)
@@ -109,27 +103,6 @@ def main():
     save(OUT / "architecture.png", 1600, 600, fig, scale=2)
     save(OUT / "languages.png", 1600, 900, head(60, 96, "Search quality in 13 Indian languages", 52)
          + text(60, 142, "Belebele, nDCG@10, out of 100. Higher is better.", 28, SOFT) + bars(rows, 60, 190, 1480, 52, 30, 28), scale=2)
-
-    foot = mark(66, 1222, 84, name="f") + head(150, 1284, "Kaveri", 50)
-    save(POST / "1-cover.png", 1080, 1350, words(210, 190, 330, 172, 3, 112) + head(80, 900, "One word. Ten scripts.", 84) + head(80, 996, "One small model.", 84)
-         + lines(80, 1078, ["Kaveri is a small Indic embedding model for search", "in 13 Indian languages and English."], 36, 50, fill=SOFT) + foot)
-    p = head(80, 150, "It reads the script,", 80) + head(80, 240, "then picks a path", 80)
-    p += box(80, 330, 430, 150, "नदी  நதி  ನದಿ", "", TEAL, 58).replace("'Baloo 2'", "'Baloo 2', 'Baloo Thambi 2', 'Baloo Tamma 2'") + box(570, 330, 430, 150, "nadi  river  ندی", "", GOLD, 58)
-    p += text(295, 530, "Indian scripts", 32, SOFT, anchor="middle") + text(785, 530, "English letters, Urdu", 32, SOFT, anchor="middle")
-    p += flow("M295 560 V620", TEAL) + flow("M785 560 V620", GOLD)
-    p += box(80, 645, 430, 160, "Main weights", "43.1M parameters", TEAL, 50) + box(570, 645, 430, 160, "Main + add-on", "2.2M more", GOLD, 50)
-    p += flow("M295 825 C295 900 505 860 505 925", TEAL) + flow("M785 825 C785 900 575 860 575 925", GOLD)
-    p += box(290, 950, 500, 150, "One vector", "384 numbers", INK, 54)
-    p += text(540, 1165, "So typing in English letters can find Indian-script text.", 34, SOFT, anchor="middle") + foot
-    save(POST / "2-how-it-works.png", 1080, 1350, p)
-    save(POST / "3-languages.png", 1080, 1350, head(80, 140, "13 Indian languages", 80)
-         + lines(80, 200, ["How well it finds the right passage", "Belebele, nDCG@10, out of 100"], 32, 44, fill=SOFT) + bars(rows, 80, 290, 930, 68, 40, 34) + foot)
-    facts = [("45.3M", "parameters in total"), ("47 MB", "in the 8-bit version"), (f"{ms:.1f} ms", "per question, 8-bit, Mac mini CPU"), ("MIT", "licence, weights included")]
-    f = head(80, 150, "Small enough to", 80) + head(80, 240, "run on a laptop", 80)
-    for i, (a, b) in enumerate(facts):
-        f += head(80, 400 + i * 158, a, 104, GOLD if i % 2 else TEAL) + text(470, 390 + i * 158, b, 34)
-    f += f'<rect x="80" y="985" width="920" height="170" rx="22" fill="{PANEL}"/>' + text(120, 1052, "On Hugging Face", 30, SOFT) + text(120, 1112, "apracv/kaveri-embedding-45m", 46, INK, weight=600)
-    save(POST / "4-get-it.png", 1080, 1350, f + foot)
 
 
 if __name__ == "__main__":
