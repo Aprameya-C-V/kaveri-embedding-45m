@@ -1,4 +1,4 @@
-![Kaveri, a small Indic embedding model for 13 Indian languages and English](assets/banner.png)
+![Kaveri, a small embedding model for Indic search](assets/banner.png)
 
 # Kaveri
 
@@ -35,14 +35,20 @@ print(q @ d.T)  # the first passage scores highest for all three questions
 
 ## How it works
 
-![Text with Indic-script letters uses the main weights. Everything else also uses a small add-on. Both produce one 384-number vector.](assets/architecture.png)
+Four design choices set Kaveri apart from a standard small encoder:
 
-Kaveri has a **script switch**. It checks each text for Indic-script letters and picks a path:
+1. **It switches by script.** The model checks the characters in each text and picks a path by itself. You never have to tell it the language.
+2. **Native scripts stay untouched.** The add-on is off whenever a text has Indic-script letters, so improving English-letter typing cannot change those results.
+3. **It is trained on casual spelling.** English-letter spellings are pulled towards the vector of the same sentence in its own script.
+4. **It is small by copying a larger model.** It was cut from 12 layers to 10, then trained to copy the original on text in 13 Indian languages. The average cosine match on unseen text is 0.99.
 
-- **Main weights, 43.1M.** Used alone when a text has Indic-script letters. They were cut from a 12-layer model to 10 layers, then trained to copy it on text in 13 Indian languages.
-- **Add-on, 2.2M.** A rank-16 addition to every layer, used for all other text. It was trained so that English-letter spellings land near the native-script text.
+### Architecture
 
-The add-on helps English-letter typing without changing how Indic scripts are read. Urdu is written in Arabic script, so it takes the add-on path.
+![The script switch sets g to 0 for Indic scripts and 1 otherwise. Every weight computes y = W x + g U D x. The encoder has 10 layers, mean pooling and a 384-number output.](assets/architecture.png)
+
+Every weight computes `y = W x + g · U D x`. `W` holds the main weights (43.1M), and `U` and `D` are a rank-16 add-on (2.2M). The switch sets `g = 0` when a text has any Indic-script token, and `g = 1` otherwise. Biases and normalisation switch the same way and are left out of the drawing.
+
+Urdu is written in Arabic script, so it takes the add-on path.
 
 ## Results
 

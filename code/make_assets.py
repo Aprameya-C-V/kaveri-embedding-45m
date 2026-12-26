@@ -1,108 +1,287 @@
-"""Draw the Kaveri logo, banner and page figures from the result files."""
+"""Draw the Kaveri logo, page figures, link preview and LinkedIn set. Every score comes from a result file."""
 
 import json
+import math
 import subprocess
+import textwrap
 from pathlib import Path
 
-from release_card import NAMES, lang
+import numpy as np
 
-OUT = Path("release/Kaveri/assets")
-POST = Path("release/linkedin")
-NIGHT, PANEL, TEAL, GOLD, INK, SOFT = "#0B2B33", "#123A43", "#2BB3A8", "#F5A524", "#F1F7F6", "#A9C4C5"
-# "river" in ten scripts, then in English letters and in English
-WORDS = [("नदी", "Baloo 2"), ("নদী", "Baloo Da 2"), ("ਨਦੀ", "Baloo Paaji 2"), ("નદી", "Baloo Bhai 2"), ("ନଦୀ", "Baloo Bhaina 2"),
-         ("நதி", "Baloo Thambi 2"), ("నది", "Baloo Tammudu 2"), ("ನದಿ", "Baloo Tamma 2"), ("നദി", "Baloo Chettan 2"),
-         ("ندی", "Baloo Bhaijaan"), ("nadi", "Baloo 2"), ("river", "Baloo 2")]
-A = "M160 92 V196 C160 292 366 256 366 420"
-B = "M366 92 C366 256 160 220 160 316 V420"
+from elo_estimate import estimate
+from release_card import NAMES, TASKS, lang
+
+OUT, POST = Path("release/Kaveri/assets"), Path("release/linkedin")
+INK, GREY, LINE, PALE, TEAL, GOLD, DOT = "#12262C", "#56676C", "#D5DEDF", "#F3F7F7", "#00857B", "#C97400", "#B4C1C4"
+SANS = "Helvetica Neue"
+W, H, M = 1080, 1350, 80
+WORDS = [("नदी", "Kohinoor Devanagari"), ("নদী", "Kohinoor Bangla"), ("ਨਦੀ", "Mukta Mahee"), ("નદી", "Kohinoor Gujarati"), ("ନଦୀ", "Oriya Sangam MN"),
+         ("நதி", "Mukta Malar"), ("నది", "Kohinoor Telugu"), ("ನದಿ", "Noto Sans Kannada"), ("നദി", "Malayalam Sangam MN"), ("ندی", "Noto Nastaliq Urdu"),
+         ("nadi", SANS), ("river", SANS)]
+ORDER = {"BitextMining": "Matching translations", "Classification": "Classification", "Clustering": "Clustering",
+         "PairClassification": "Sentence-pair meaning", "Reranking": "Reranking", "Retrieval": "Retrieval", "STS": "Meaning match"}
+A = "M160 60 V196 C160 292 366 256 366 452"
+B = "M366 60 C366 256 160 220 160 316 V452"
 
 
-def text(x, y, s, size, fill=INK, font="Avenir Next", weight=500, anchor="start"):
+def load(p):
+    return json.loads(Path(p).read_text())
+
+
+def text(x, y, s, size, fill=INK, weight=400, anchor="start", font=SANS, space=0):
     s = s.replace("&", "&amp;").replace("<", "&lt;")
-    font = ", ".join(f"'{f.strip()}'" for f in font.split(","))  # quoted, or "Baloo 2" is read as Baloo at size 2
-    return f'<text x="{x}" y="{y}" font-family="{font}" font-weight="{weight}" font-size="{size}" fill="{fill}" text-anchor="{anchor}">{s}</text>'
+    return (f'<text x="{x:.1f}" y="{y:.1f}" font-family="\'{font}\'" font-weight="{weight}" font-size="{size}" fill="{fill}" '
+            f'text-anchor="{anchor}" letter-spacing="{space}" xml:space="preserve">{s}</text>')
 
 
 def head(x, y, s, size, fill=INK, anchor="start"):
-    return text(x, y, s, size, fill, "Baloo 2", 700, anchor)
+    return text(x, y, s, size, fill, 700, anchor, space=round(-size * .018, 2))
 
 
-def lines(x, y, rows, size, gap, **k):
-    return "".join(text(x, y + i * gap, r, size, **k) for i, r in enumerate(rows))
+def rows_of(x, y, rows, size, gap, fill=GREY, **k):
+    return "".join(text(x, y + i * gap, r, size, fill, **k) for i, r in enumerate(rows))
+
+
+def rect(x, y, w, h, fill="#fff", edge="none", r=6, thick=2):
+    return f'<rect x="{x:.1f}" y="{y:.1f}" width="{w:.1f}" height="{h:.1f}" rx="{r}" fill="{fill}" stroke="{edge}" stroke-width="{thick}"/>'
+
+
+def line(x1, y1, x2, y2, color=LINE, w=2):
+    return f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="{color}" stroke-width="{w}"/>'
+
+
+def arrow(points, color=INK, w=3):
+    (x0, y0), (x1, y1) = points[-2], points[-1]
+    dx, dy = (x1 > x0) - (x1 < x0), (y1 > y0) - (y1 < y0)
+    path = " L".join(f"{x:.1f} {y:.1f}" for x, y in points[:-1]) + f" L{x1 - 9 * dx:.1f} {y1 - 9 * dy:.1f}"
+    tip = f"{x1:.1f},{y1:.1f} {x1 - 13 * dx - 7 * dy:.1f},{y1 - 13 * dy - 7 * dx:.1f} {x1 - 13 * dx + 7 * dy:.1f},{y1 - 13 * dy + 7 * dx:.1f}"
+    return f'<path d="M{path}" stroke="{color}" stroke-width="{w}" fill="none"/><polygon points="{tip}" fill="{color}"/>'
 
 
 def mark(x, y, size, one=TEAL, two=GOLD, name="m"):
     """The K: two streams crossing. The gap is a mask, so it works on any background."""
     return f'''<g transform="translate({x},{y}) scale({size / 512})"><mask id="{name}" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512">
-<rect width="512" height="512" fill="#fff"/><path d="{B}" stroke="#000" stroke-width="92" fill="none"/></mask>
-<g mask="url(#{name})"><path d="{A}" stroke="{one}" stroke-width="64" stroke-linecap="round" fill="none"/></g>
-<path d="{B}" stroke="{two}" stroke-width="64" stroke-linecap="round" fill="none"/></g>'''
+<rect width="512" height="512" fill="#fff"/><path d="{B}" stroke="#000" stroke-width="88" fill="none"/></mask>
+<g mask="url(#{name})"><path d="{A}" stroke="{one}" stroke-width="62" fill="none"/></g><path d="{B}" stroke="{two}" stroke-width="62" fill="none"/></g>'''
 
 
 def words(x, y, dx, dy, cols, size):
     out = ""
-    for i, (w, f) in enumerate(WORDS):
-        fill = GOLD if i >= 9 else TEAL  # Urdu, English letters and English take the add-on path
-        out += text(x + (i % cols) * dx, y + (i // cols) * dy, w, size, fill, f, 700, "middle")
+    for i, (w, f) in enumerate(WORDS):  # Urdu, English letters and English take the add-on path
+        out += text(x + (i % cols) * dx, y + (i // cols) * dy, w, size, TEAL if i < 9 else GOLD, 500, "middle", f)
     return out
 
 
-def save(path, w, h, body, bg=NIGHT, scale=1):
+def trio(x, y, which, size, gap, fill=INK):
+    return "".join(text(x + i * gap, y, WORDS[j][0], size, fill, 500, "middle", WORDS[j][1]) for i, j in enumerate(which))
+
+
+def save(path, w, h, body, bg="#ffffff", scale=2):
     path.parent.mkdir(parents=True, exist_ok=True)
     back = f'<rect width="{w}" height="{h}" fill="{bg}"/>' if bg else ""
     svg = f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" width="{w}" height="{h}">{back}{body}</svg>\n'
     if path.suffix == ".svg":
         path.write_text(svg)
-        return
-    subprocess.run(["rsvg-convert", "-z", str(scale), "-o", str(path)], input=svg.encode(), check=True)
+    else:
+        subprocess.run(["rsvg-convert", "-z", str(scale), "-o", str(path)], input=svg.encode(), check=True)
+
+
+# ---------- architecture, in three panels ----------
+
+def switch_panel(x, y, w=440):
+    s = rect(x, y, w, 380, PALE, LINE) + head(x + 28, y + 50, "Script switch", 30)
+    s += rows_of(x + 28, y + 92, ["Does the text contain any", "Indic-script token?"], 25, 33)
+    for i, (label, which, g, c) in enumerate((("Yes", (0, 5, 7), "g = 0", TEAL), ("No", (10, 11, 9), "g = 1", GOLD))):
+        t = y + 152 + i * 106
+        s += rect(x + 28, t, w - 56, 88, "#fff", c, thick=3) + text(x + 48, t + 54, label, 26, INK, 700)
+        s += trio(x + 136, t + 54, which, 28, 68) + head(x + w - 48, t + 54, g, 28, anchor="end")
+    return s
+
+
+def weight_panel(x, y, w=440):
+    s = rect(x, y, w, 452, PALE, LINE) + head(x + 28, y + 50, "Inside every weight", 30)
+    top, low, xs, plus, ys = y + 118, y + 212, x + 42, x + 352, x + 412
+    s += text(xs, (top + low) / 2 + 10, "x", 32, INK, 700, "middle") + text(ys, top + 10, "y", 32, INK, 700, "middle")
+    s += arrow([(xs + 16, top + 47), (xs + 34, top + 47), (xs + 34, top), (x + 150, top)], TEAL) + arrow([(xs + 16, top + 47), (xs + 34, top + 47), (xs + 34, low), (x + 104, low)], GOLD)
+    s += rect(x + 150, top - 30, 120, 60, "#fff", TEAL, thick=3) + head(x + 210, top + 11, "W", 30, anchor="middle") + arrow([(x + 270, top), (plus - 22, top)], TEAL)
+    s += rect(x + 104, low - 30, 66, 60, "#fff", GOLD, thick=3) + head(x + 137, low + 11, "D", 30, anchor="middle") + arrow([(x + 170, low), (x + 200, low)], GOLD)
+    s += rect(x + 200, low - 30, 66, 60, "#fff", GOLD, thick=3) + head(x + 233, low + 11, "U", 30, anchor="middle") + line(x + 266, low, plus - 22, low, GOLD, 3)
+    s += arrow([(plus, low - 22), (plus, top + 22)], GOLD)
+    for cy, t, c in ((top, "+", INK), (low, "g", GOLD)):
+        s += f'<circle cx="{plus}" cy="{cy}" r="22" fill="#fff" stroke="{c}" stroke-width="3"/>' + head(plus, cy + 9, t, 28, anchor="middle")
+    s += arrow([(plus + 22, top), (ys - 14, top)])
+    s += head(x + w / 2, y + 302, "y = W x + g · U D x", 32, anchor="middle") + line(x + 28, y + 328, x + w - 28, y + 328)
+    s += rect(x + 28, y + 350, 18, 18, TEAL, r=2) + text(x + 58, y + 367, "W: main weights, 43.1M", 24)
+    s += rect(x + 28, y + 388, 18, 18, GOLD, r=2) + text(x + 58, y + 405, "U, D: rank-16 add-on, 2.2M", 24)
+    return s
+
+
+def encoder_panel(x, y, w=440):
+    cx, s, t = x + w / 2, "", y
+
+    def box(t, h, label, sub="", fill="#fff", ink=INK, inset=0):
+        b = rect(x + inset, t, w - 2 * inset, h, fill, INK if fill == "#fff" else "none")
+        return b + text(cx, t + h / 2 + (9 if not sub else -4), label, 26, ink, 500, "middle") + (text(cx, t + h / 2 + 26, sub, 21, GREY if fill == "#fff" else "#C8D6D8", anchor="middle") if sub else "")
+    s += box(t, 60, "Tokenizer, 65,536 tokens") + arrow([(cx, t + 60), (cx, t + 92)])
+    s += box(t + 92, 78, "Embeddings", "words and positions, 384 wide") + arrow([(cx, t + 170), (cx, t + 206)])
+    s += rect(x, t + 206, w, 394, PALE, TEAL, thick=3) + head(x + 24, t + 246, "Encoder layer", 26) + head(x + w - 24, t + 246, "× 10", 30, TEAL, "end")
+    s += box(t + 268, 78, "Self-attention", "12 heads", inset=24) + arrow([(cx, t + 346), (cx, t + 370)]) + box(t + 370, 46, "Add and normalise", inset=24) + arrow([(cx, t + 416), (cx, t + 440)])
+    s += box(t + 440, 78, "Feed-forward", "384 to 1,536 to 384", inset=24) + arrow([(cx, t + 518), (cx, t + 536)]) + box(t + 536, 46, "Add and normalise", inset=24)
+    s += arrow([(cx, t + 600), (cx, t + 634)]) + box(t + 634, 60, "Mean pooling") + arrow([(cx, t + 694), (cx, t + 724)]) + box(t + 724, 60, "Scale to length 1") + arrow([(cx, t + 784), (cx, t + 814)])
+    return s + box(t + 814, 70, "One vector, 384 numbers", fill=INK, ink="#fff")
+
+
+# ---------- slides ----------
+
+TOTAL = 7
+
+
+def slide(n, title, sub, note):
+    note = textwrap.wrap(note, 80)
+    s = mark(M - 20, 44, 66, name=f"h{n}") + text(M + 42, 88, "Kaveri", 32, INK, 500) + text(W - M, 88, f"{n} / {TOTAL}", 25, GREY, anchor="end") + line(M, 122, W - M, 122)
+    return s + head(M, 212, title, 62) + text(M, 262, sub, 30, GREY) + rows_of(M, H - 56 - (len(note) - 1) * 32, note, 24, 32)
 
 
 def bars(rows, x, y, w, step, thick, size):
-    """One hue and a zero baseline. Rows run from high to low."""
-    out, left = "", x + size * 6.2
-    full = w - size * 6.2 - size * 2.6
+    out, left = "", x + size * 5.8
+    full = w - size * 5.8 - size * 2.6
     for i, (n, v) in enumerate(rows):
-        top, end = y + i * step, left + full * v / 100
-        out += text(left - size * .7, top + thick / 2 + size * .35, n, size, INK, anchor="end")
-        out += f'<path d="M{left} {top} H{end - 6} q6 0 6 6 V{top + thick - 6} q0 6 -6 6 H{left} Z" fill="{TEAL}"/>'
-        out += text(end + size * .5, top + thick / 2 + size * .35, f"{v:.1f}", size, SOFT, weight=600)
-    return out + f'<path d="M{left} {y - 10} V{y + (len(rows) - 1) * step + thick + 10}" stroke="{SOFT}" stroke-width="2"/>'
-
-
-def box(x, y, w, h, title, sub, edge, size):
-    t = f'<rect x="{x}" y="{y}" width="{w}" height="{h}" rx="22" fill="{PANEL}" stroke="{edge}" stroke-width="4"/>'
-    mid = y + h / 2
-    t += head(x + w / 2, mid + (size * .3 if not sub else -size * .08), title, size, anchor="middle")
-    return t + (text(x + w / 2, mid + size * .85, sub, size * .66, SOFT, anchor="middle") if sub else "")
-
-
-def flow(d, color):
-    return f'<path d="{d}" stroke="{color}" stroke-width="16" fill="none" stroke-linecap="round" stroke-linejoin="round"/>'
+        t, end = y + i * step, left + full * v / 100
+        out += text(x, t + thick / 2 + size * .35, n, size) + rect(left, t, full * v / 100, thick, TEAL, r=3) + text(end + size * .5, t + thick / 2 + size * .35, f"{v:.1f}", size, INK, 500)
+    return out + line(left, y - 10, left, y + (len(rows) - 1) * step + thick + 10, INK)
 
 
 def main():
-    score = json.loads(Path("results/indic/kaveri10--BelebeleRetrieval.json").read_text())
-    rows = sorted(((NAMES[lang(k)], 100 * v) for k, v in score["scores"].items()), key=lambda r: -r[1])
-    assert len(rows) == 13
+    board, active = load("data/mteb-indic-board.json"), load("data/mteb-indic-active.json")
+    groups = {}
+    for p in Path("results/indic20").glob("small--*.json"):
+        d = load(p)
+        groups.setdefault(d["type"], []).append(100 * d["score"])
+    assert sum(map(len, groups.values())) == 20
+    mine = [float(np.mean(groups[k])) for k in ORDER]
+    elo = estimate(mine)
+    place = 1 + sum(b[2] > elo for b in board)
+    ind = {t: {lang(k): 100 * v for k, v in load(f"results/indic/kaveri10--{t}.json")["scores"].items()} for t in TASKS}
+    ms = load("results/release-int8.json")["query_ms_median_mac_cpu"]
+    match = [r for r in load("runs/kannada-full/small/summary.json")["log"]][-1]["match"]
+    size = 19_113_728
 
+    # logo and page figures
     save(OUT / "logo.svg", 512, 512, mark(0, 0, 512), None)
-    save(OUT / "logo.png", 512, 512, mark(0, 0, 512), None, 2)
-    save(OUT / "logo-tile.png", 512, 512, mark(26, 26, 460), NIGHT, 2)
-    for name, ink in (("wordmark-dark", INK), ("wordmark-light", NIGHT)):
-        save(OUT / f"{name}.png", 1180, 400, mark(-20, -10, 420, name="w") + head(385, 262, "Kaveri", 250, ink), None)
+    save(OUT / "logo.png", 512, 512, mark(0, 0, 512), None)
+    save(OUT / "logo-tile.png", 512, 512, mark(46, 46, 420))
+    for name, ink in (("wordmark-dark", "#ffffff"), ("wordmark-light", INK)):
+        save(OUT / f"{name}.png", 1130, 400, mark(-20, 0, 400, name="w") + head(350, 285, "Kaveri", 240, ink), None)
+    save(OUT / "banner.png", 1600, 440, mark(40, 70, 210) + head(240, 222, "Kaveri", 136) + rows_of(84, 326, ["A small embedding model for Indic search"], 36, 46, INK)
+         + text(84, 374, "13 Indian languages and English", 30, GREY) + line(880, 80, 880, 360) + words(990, 146, 168, 108, 4, 54))
+    save(OUT / "social.png", 1200, 630, mark(44, 56, 170) + head(206, 180, "Kaveri", 112) + rows_of(80, 312, ["A small embedding model", "for Indic search"], 42, 54, INK, weight=500)
+         + rows_of(80, 440, ["13 Indian languages and English", "45.3M parameters, MIT licence"], 29, 42) + line(670, 90, 670, 540) + words(775, 160, 162, 120, 3, 54))
+    save(OUT / "architecture.png", 1200, 1000, switch_panel(70, 58) + arrow([(290, 438), (290, 490)]) + weight_panel(70, 490)
+         + arrow([(510, 610), (570, 610), (570, 461), (638, 461)]) + encoder_panel(640, 58, 490))
+    ranked = sorted(((NAMES[k], v) for k, v in ind["BelebeleRetrieval"].items()), key=lambda r: -r[1])
+    assert len(ranked) == 13
+    save(OUT / "languages.png", 1600, 860, head(60, 84, "Search quality in 13 Indian languages", 44) + text(60, 128, "Belebele, nDCG@10, out of 100. Higher is better.", 27, GREY) + bars(ranked, 60, 170, 1480, 50, 28, 27))
 
-    save(OUT / "banner.png", 1600, 480, mark(46, 62, 250) + head(290, 232, "Kaveri", 150)
-         + lines(98, 350, ["A small Indic embedding model", "for 13 Indian languages and English"], 36, 50, fill=SOFT)
-         + words(960, 130, 172, 130, 4, 70), scale=2)
-    fig = box(50, 120, 330, 130, "नदी   நதி   ನದಿ", "", TEAL, 46).replace("'Baloo 2'", "'Baloo 2', 'Baloo Thambi 2', 'Baloo Tamma 2'") + box(50, 370, 330, 130, "nadi   river   ندی", "", GOLD, 46)
-    fig += text(215, 92, "Has Indic-script letters", 27, SOFT, anchor="middle") + text(215, 542, "Everything else", 27, SOFT, anchor="middle")
-    fig += flow("M398 185 H560", TEAL) + flow("M398 435 H560", GOLD)
-    fig += box(580, 120, 420, 130, "Main weights", "43.1M parameters", TEAL, 42) + box(580, 370, 420, 130, "Main weights + add-on", "2.2M more", GOLD, 38)
-    fig += flow("M1018 185 C1120 185 1090 290 1190 290", TEAL) + flow("M1018 435 C1120 435 1090 330 1190 330", GOLD)
-    fig += box(1210, 235, 340, 150, "One vector", "384 numbers", INK, 44)
-    save(OUT / "architecture.png", 1600, 600, fig, scale=2)
-    save(OUT / "languages.png", 1600, 900, head(60, 96, "Search quality in 13 Indian languages", 52)
-         + text(60, 142, "Belebele, nDCG@10, out of 100. Higher is better.", 28, SOFT) + bars(rows, 60, 190, 1480, 52, 30, 28), scale=2)
+    pages = []
+    # 1. cover
+    s = mark(M - 44, 100, 230, name="c") + head(M - 6, 470, "Kaveri", 176) + rows_of(M, 550, ["A small embedding model for Indic search"], 42, 50, INK, weight=500)
+    s += text(M, 604, "13 Indian languages and English, including English-letter typing", 30, GREY) + line(M, 670, W - M, 670)
+    s += words(M + 66, 768, 157.6, 110, 6, 52) + text(M, 944, "The word “river” in ten scripts, in English letters and in English", 26, GREY) + line(M, 992, W - M, 992)
+    for i, (a, b) in enumerate(((f"~{place} of {len(board) + 1}", ["MTEB Indic,", "our estimate"]), ("45.3M", ["parameters", "in total"]), ("47 MB", ["8-bit", "download"]))):
+        s += head(M + i * 330, 1078, a, 56) + rows_of(M + i * 330, 1124, b, 28, 36)
+    pages.append(("cover", s + line(M, 1204, W - M, 1204) + text(M, 1262, "huggingface.co/apracv/kaveri-embedding-45m", 28, INK, 500)))
+
+    # 2. what is different
+    s = slide(2, "What is different", "Four design choices", "Fine-tuned from Indic E5 Small. Training data, credits and limits are on the model page.")
+    items = (("It switches by script", ["The model checks the characters in each text and picks a path", "by itself. You never have to tell it the language."]),
+             ("Native scripts stay untouched", ["The add-on is off whenever a text has Indic-script letters, so", "improving English-letter typing cannot change those results."]),
+             ("Trained on casual spelling", ["English-letter spellings are pulled towards the same sentence", "in its own script, so “nadi” lands near “नदी”."]),
+             ("Small by copying a larger model", ["Cut from 12 layers to 10, then trained to copy the original.", f"Average match on unseen text in 13 languages: {match:.2f} out of 1."]))
+    for i, (a, b) in enumerate(items):
+        y = 330 + i * 226
+        s += (line(M, y, W - M, y) if i else "") + head(M, y + 74, str(i + 1), 54, TEAL) + head(M + 90, y + 70, a, 38)
+        if "नदी" in b[1]:
+            pre, post = b[1].split("नदी")
+            s += text(M + 90, y + 122, b[0], 29, GREY) + (f'<text x="{M + 90}" y="{y + 162}" font-size="29" fill="{GREY}" font-family="\'{SANS}\'" xml:space="preserve">{pre}<tspan font-family="\'Kohinoor Devanagari\'">नदी</tspan>{post}</text>')
+        else:
+            s += rows_of(M + 90, y + 122, b, 29, 40)
+    pages.append(("what-is-different", s))
+
+    # 3. architecture
+    s = slide(3, "Architecture", "One encoder, with a switch in every weight", "Urdu is written in Arabic script, so it takes the add-on path (g = 1). Biases and normalisation switch the same way and are left out of the drawing.")
+    s += encoder_panel(M, 322, 440) + switch_panel(560, 322) + arrow([(780, 702), (780, 752)]) + weight_panel(560, 752)
+    pages.append(("architecture", s))
+
+    # 4. size against score
+    s = slide(4, "Strong for its size", "MTEB Indic Elo against active parameters. Up and left is better.",
+              "Kaveri’s Elo is our own estimate from running all 20 tasks, usually within 56 points, not an official ranking. Active size leaves out the word table. "
+              "Board of 26 December 2026, Elo above 800.")
+    x0, x1, y0, y1 = 165, W - M, 1065, 345
+    px = lambda v: x0 + (x1 - x0) * (math.log10(v) - math.log10(3e6)) / (math.log10(2e10) - math.log10(3e6))  # noqa: E731
+    py = lambda v: y0 - (y0 - y1) * (v - 800) / 900  # noqa: E731
+    for v in range(800, 1701, 200):
+        s += line(x0, py(v), x1, py(v)) + text(x0 - 16, py(v) + 9, f"{v:,}", 25, GREY, anchor="end")
+    for v, n in ((1e7, "10M"), (1e8, "100M"), (1e9, "1B"), (1e10, "10B")):
+        s += text(px(v), y0 + 40, n, 25, GREY, anchor="middle")
+    s += text((x0 + x1) / 2, y0 + 82, "Active parameters", 26, GREY, anchor="middle")
+    sized = {k: v for k, v in active.items() if v[1] and v[0] > 800}
+    assert not [k for k, v in sized.items() if v[1] <= size and v[0] >= elo]
+    s += "".join(f'<circle cx="{px(v[1]):.1f}" cy="{py(v[0]):.1f}" r="8" fill="{DOT}" stroke="#fff" stroke-width="2"/>' for v in sized.values())
+    for k, n, dx, dy, an in (("cidcodes/indic-e5-small", "Indic E5 Small", 18, -14, "start"), ("hotchpotch/bekko-embedding-v1-a8m", "bekko a8m", 0, 38, "middle"),
+                             ("intfloat/multilingual-e5-large-instruct", "mE5 Large Instruct", -14, -18, "end"), ("bharatgenai/Param2-Embedding-1.4B", "Param2 1.4B", -16, -14, "end"),
+                             ("ibm-granite/granite-embedding-107m-multilingual", "Granite 107M", 34, 38, "end")):
+        x, y = px(active[k][1]), py(active[k][0])
+        s += f'<circle cx="{x:.1f}" cy="{y:.1f}" r="9" fill="{GREY}" stroke="#fff" stroke-width="2"/>' + text(x + dx, y + dy, n, 24, GREY, 500, an)
+    x, y = px(size), py(elo)
+    s += line(x, py(elo - 56), x, py(elo + 56), TEAL, 4) + f'<circle cx="{x:.1f}" cy="{y:.1f}" r="16" fill="{TEAL}" stroke="#fff" stroke-width="4"/>'
+    pages.append(("size-vs-score", s + head(x - 28, y - 6, "Kaveri", 36, anchor="end") + text(x - 28, y + 26, f"~{round(elo / 5) * 5:,}", 25, GREY, anchor="end")))
+
+    # 5. twenty tasks
+    s = slide(5, "All 20 MTEB Indic tasks", "Average score in each group, out of 100",
+              f"We ran the tasks ourselves. XQuAD, one of the two retrieval tasks, overlaps with Kaveri’s training data and lifts that average. Median of {len(board)} ranked models, many not built for Indian languages.")
+    s += rect(M, 312, 26, 20, TEAL, r=3) + text(M + 38, 331, "Kaveri", 26) + line(M + 168, 306, M + 168, 338, INK, 5) + text(M + 184, 331, "Median of ranked models", 26)
+    for i, (k, v) in enumerate(zip(ORDER, mine)):
+        y, mid, full, n = 388 + i * 112, float(np.median([b[3][i] for b in board])), W - 2 * M - 120, len(groups[k])
+        s += text(M, y + 14, ORDER[k], 30, INK, 500) + text(M + full, y + 14, f"{n} task{'s' * (n > 1)}", 24, GREY, anchor="end")
+        s += rect(M, y + 30, full, 36, PALE, r=3) + rect(M, y + 30, full * v / 100, 36, TEAL, r=3) + line(M + full * mid / 100, y + 22, M + full * mid / 100, y + 74, INK, 5) + head(W - M, y + 61, f"{v:.1f}", 36, anchor="end")
+    pages.append(("mteb-indic", s))
+
+    # 6. every language
+    s = slide(6, "Results by language", "Five tests, out of 100. Darker is higher.",
+              "Belebele (nDCG@10), Dakshina (F1), IndicCrosslingualSTS (Spearman), MASSIVE and IndicSentiment (accuracy). Dash: not covered by the test.")
+    left, cw, rh, top = M + 200, 144, 62, 372
+    for j, c in enumerate(("Search", "Typed", "Meaning", "Intent", "Sentiment")):
+        s += text(left + j * cw + cw / 2, 350, c, 26, INK, 500, "middle")
+    tint = lambda v: "#" + "".join(f"{round(a + (b - a) * max(0, min(1, (v - 10) / 85))):02x}" for a, b in zip((244, 250, 249), (122, 203, 194)))  # noqa: E731
+    for i, (c, n) in enumerate(NAMES.items()):
+        s += text(M, top + i * rh + 41, n, 29, INK, 500)
+        for j, t in enumerate(TASKS):
+            v, x = ind[t].get(c), left + j * cw
+            s += (rect(x + 1.5, top + i * rh + 1.5, cw - 3, rh - 3, tint(v), r=3) if v is not None else "") + text(x + cw / 2, top + i * rh + 41, f"{v:.1f}" if v is not None else "–", 28, INK if v is not None else GREY, anchor="middle")
+    pages.append(("languages", s))
+
+    # 7. try it
+    s = slide(7, "Try it in your language", "Free to use, MIT licence", "Speed is the 8-bit version on an Apple Silicon Mac mini, using the CPU.")
+    code = [("from sentence_transformers import SentenceTransformer", 0), ("", 0), ("model = SentenceTransformer(", 0), ('"apracv/kaveri-embedding-45m",', 1), ("trust_remote_code=True)", 1), ("", 0),
+            ("q = model.encode(question,", 0), ('prompt_name="query")', 1), ("d = model.encode(passages,", 0), ('prompt_name="document")', 1), ("scores = model.similarity(q, d)", 0)]
+    s += rect(M, 320, W - 2 * M, 540, PALE, LINE) + "".join(text(M + 34 + 60 * k, 384 + i * 43, c, 26, INK, 400, font="Menlo") for i, (c, k) in enumerate(code))
+    for i, (a, b) in enumerate((("45.3M", "parameters in total"), ("47 MB", "8-bit download"), (f"{ms:.1f} ms", "per question"), ("512 tokens", "longest input"))):
+        x, y = M + (i % 2) * 480, 900 + (i // 2) * 160
+        s += line(x, y, x + 440, y) + head(x, y + 70, a, 50) + text(x, y + 112, b, 28, GREY)
+    pages.append(("try-it", s))
+    assert len(pages) == TOTAL
+
+    for p in POST.glob("*.png"):
+        p.unlink()
+    svgs = []
+    for i, (n, p) in enumerate(pages, 1):
+        save(POST / f"{i}-{n}.png", W, H, p)
+        svgs.append(POST / f".{i}.svg")
+        save(svgs[-1], W, H, p)
+    subprocess.run(["rsvg-convert", "-f", "pdf", "-o", str(POST / "kaveri-carousel.pdf"), *map(str, svgs)], check=True)
+    for f in svgs:
+        f.unlink()
+    print("elo", round(elo), "place", place, "match", match, "dots", len(sized))
 
 
 if __name__ == "__main__":

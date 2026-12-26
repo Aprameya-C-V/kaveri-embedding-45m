@@ -51,6 +51,7 @@ def main():
     size = lambda f: sum(v.numel() for k, v in weights.items() if f(k)) / 1e6  # noqa: E731
     total, addon, words = size(lambda k: True), size(lambda k: "addon_" in k), size(lambda k: k.startswith("words."))
     cfg = load(MODEL / "config.json")
+    match = load("runs/kannada-full/small/summary.json")["log"][-1]["match"]
     groups = {}
     for p in Path("results/indic20").glob("small--*.json"):
         d = load(p)
@@ -75,7 +76,7 @@ tags: [sentence-transformers, feature-extraction, embeddings, retrieval, indic, 
 thumbnail: https://huggingface.co/apracv/kaveri-embedding-45m/resolve/main/assets/social.png
 ---
 
-![Kaveri, a small Indic embedding model for 13 Indian languages and English](assets/banner.png)
+![Kaveri, a small embedding model for Indic search](assets/banner.png)
 
 # Kaveri
 
@@ -112,14 +113,20 @@ print(q @ d.T)  # the first passage scores highest for all three questions
 
 ## How it works
 
-![Text with Indic-script letters uses the main weights. Everything else also uses a small add-on. Both produce one 384-number vector.](assets/architecture.png)
+Four design choices set Kaveri apart from a standard small encoder:
 
-Kaveri has a **script switch**. It checks each text for Indic-script letters and picks a path:
+1. **It switches by script.** The model checks the characters in each text and picks a path by itself. You never have to tell it the language.
+2. **Native scripts stay untouched.** The add-on is off whenever a text has Indic-script letters, so improving English-letter typing cannot change those results.
+3. **It is trained on casual spelling.** English-letter spellings are pulled towards the vector of the same sentence in its own script.
+4. **It is small by copying a larger model.** It was cut from 12 layers to {cfg['num_hidden_layers']}, then trained to copy the original on text in 13 Indian languages. The average cosine match on unseen text is {match:.2f}.
 
-- **Main weights, {total - addon:.1f}M.** Used alone when a text has Indic-script letters. They were cut from a 12-layer model to {cfg['num_hidden_layers']} layers, then trained to copy it on text in 13 Indian languages.
-- **Add-on, {addon:.1f}M.** A rank-{cfg['addon_rank']} addition to every layer, used for all other text. It was trained so that English-letter spellings land near the native-script text.
+### Architecture
 
-The add-on helps English-letter typing without changing how Indic scripts are read. Urdu is written in Arabic script, so it takes the add-on path.
+![The script switch sets g to 0 for Indic scripts and 1 otherwise. Every weight computes y = W x + g U D x. The encoder has 10 layers, mean pooling and a 384-number output.](assets/architecture.png)
+
+Every weight computes `y = W x + g · U D x`. `W` holds the main weights ({total - addon:.1f}M), and `U` and `D` are a rank-{cfg['addon_rank']} add-on ({addon:.1f}M). The switch sets `g = 0` when a text has any Indic-script token, and `g = 1` otherwise. Biases and normalisation switch the same way and are left out of the drawing.
+
+Urdu is written in Arabic script, so it takes the add-on path.
 
 ## Results
 
